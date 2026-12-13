@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SUAR NALA — Suara Aman Untuk Rekan · SMAN Taruna Nala Jawa Timur</title>
+<meta name="description" content="Tempat aman untuk melapor perundungan, pelecehan, kekerasan, narkoba, dan pelanggaran lain di sekolah dan asrama. Boleh tanpa nama.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A2540">
+<link rel="icon" id="favicon" href="data:,">
+<link rel="apple-touch-icon" id="touchicon" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A2540; --ink2:#26405C; --muted:#5C7188;
+  --sea:#12476B; --teal:#13807B; --teal-d:#0E625E; --teal-l:#DCEFEC;
+  --foam:#EEF6F5; --paper:#fff; --line:#D5E3E2;
+  --lamp:#F7B32B; --lamp-d:#E39A0C; --coral:#D94B3A; --coral-l:#FBE9E6;
+  --ok:#1E9E6A; --warn:#C98512;
+  --r:16px; --shadow:0 1px 2px rgba(10,37,64,.06),0 8px 24px -8px rgba(10,37,64,.14);
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--foam);line-height:1.6;font-size:16px;padding-bottom:76px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.01em}
+a{color:var(--teal-d)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px;border-radius:6px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo{width:40px;height:40px;object-fit:contain;flex:none}
+.logo-lg{width:64px;height:64px;object-fit:contain;margin-bottom:14px;display:block}
+.brand b{font-family:var(--head);font-size:1.2rem;display:block;line-height:1}
+.brand small{font-size:.72rem;color:var(--muted);display:block;margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 14px;border-radius:99px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:.94rem}
+.nav a:hover{background:var(--teal-l)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a.staff{color:var(--muted)}
+.quick{position:fixed;right:14px;top:12px;z-index:80;display:flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:700;font-size:.86rem;box-shadow:0 4px 14px rgba(217,75,58,.45)}
+.quick:hover{background:#bf3b2b}
+@media(max-width:860px){.nav{display:none}.top .wrap{padding-right:130px}}
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:600}
+.bnav a.on{color:var(--teal-d);background:var(--teal-l)}
+.bnav a.cta{color:#fff;background:var(--ink)}
+@media(max-width:860px){.bnav{display:flex;gap:4px}}
+
+/* ---------- Views ---------- */
+.view{display:none}.view.on{display:block}
+.pad{padding:44px 0 60px}
+.demo{background:var(--lamp);color:var(--ink);font-size:.84rem;font-weight:600;text-align:center;padding:6px 16px;display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#071B33 0%,#0A2540 38%,#12476B 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;min-height:560px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:800;max-width:13ch}
+.hero p.lead{font-size:1.14rem;color:#CFE0EE;max-width:46ch;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.lamp{background:var(--lamp);color:var(--ink)}.btn.lamp:hover{background:#ffc24a}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--sea)}
+.btn.teal{background:var(--teal);color:#fff}.btn.teal:hover{background:var(--teal-d)}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}.btn.line:hover{border-color:var(--teal)}
+.btn.sm{padding:9px 14px;font-size:.9rem;border-radius:10px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.promises{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:#CFE0EE;font-size:.94rem}
+.promises span{display:flex;align-items:center;gap:8px}
+.promises svg{color:var(--lamp)}
+.scene{align-self:end;justify-self:center;width:min(440px,100%);margin-bottom:-4px}
+.scene svg{width:100%;height:auto;display:block}
+.beam{transform-origin:200px 128px;animation:sweep 10s ease-in-out infinite alternate}
+.wave1{animation:drift 9s ease-in-out infinite alternate}
+.wave2{animation:drift 7s ease-in-out infinite alternate-reverse}
+.star{animation:tw 4s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.beam,.wave1,.wave2,.star{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}.scene{width:min(320px,80%);order:-1;margin:0 auto -4px}.hero h1{max-width:none}}
+
+.sos{background:var(--coral-l);border-bottom:1px solid #f1c9c3}
+.sos .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0;font-size:.96rem}
+.sos b{color:#a42e1f}.sos a{font-weight:700;color:#a42e1f}
+
+/* ---------- Home sections ---------- */
+.sec-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+.sec-sub{color:var(--muted);max-width:60ch;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:10px 16px 10px 12px;font-weight:600;font-size:.95rem}
+.chip svg{color:var(--teal)}
+.flow{margin-top:30px;display:grid;gap:0;max-width:720px}
+.flow li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:2px;width:2px;background:var(--line)}
+.flow .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--head);font-weight:800;display:grid;place-items:center}
+.flow h3{font-size:1.1rem;margin-bottom:2px}
+.flow p{color:var(--muted)}
+.cta-band{background:var(--ink);color:#fff;border-radius:24px;padding:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:20px}
+.cta-band h2{font-size:1.6rem;max-width:22ch}
+
+/* ---------- Panel / forms ---------- */
+.panel{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:clamp(20px,4vw,36px);max-width:780px;margin-inline:auto}
+.page-head{max-width:780px;margin:0 auto 22px}
+.page-head h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+.page-head p{color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:26px}
+.steps div{font-size:.8rem;font-weight:600;color:var(--muted);border-top:4px solid var(--line);padding-top:8px;transition:.3s}
+.steps div.done{border-color:var(--teal);color:var(--ink2)}
+.steps div.now{border-color:var(--lamp);color:var(--ink)}
+.q{font-family:var(--head);font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.f{margin-bottom:18px}
+.f>label,.f>.lab{display:block;font-weight:700;margin-bottom:6px;font-size:.95rem}
+.f .opt{font-weight:500;color:var(--muted)}
+.in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;transition:border .15s,box-shadow .15s}
+.in:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(19,128,123,.15)}
+textarea.in{min-height:150px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:.94rem;transition:.15s}
+.pill:hover{border-color:var(--teal)}
+.pill.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.switch{display:flex;gap:14px;align-items:center;background:var(--teal-l);border-radius:14px;padding:14px 16px;cursor:pointer}
+.switch input{position:absolute;opacity:0}
+.switch .tr{width:50px;height:30px;border-radius:99px;background:#9bb7b4;position:relative;flex:none;transition:.2s}
+.switch .tr::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked+.tr{background:var(--teal)}
+.switch input:checked+.tr::after{transform:translateX(20px)}
+.switch input:focus-visible+.tr{outline:3px solid var(--lamp);outline-offset:2px}
+.switch b{display:block}.switch small{color:var(--ink2)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cat{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;transition:.15s}
+.cat:hover{border-color:var(--teal)}
+.cat svg{color:var(--teal);width:1.6em;height:1.6em;grid-row:span 2;margin-top:2px}
+.cat b{font-size:.98rem;line-height:1.25}
+.cat small{color:var(--muted);line-height:1.35}
+.cat.sel{border-color:var(--teal);background:var(--teal-l);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.support{display:none;gap:12px;background:var(--teal-l);border-radius:14px;padding:14px 16px;margin-top:16px;color:var(--ink2);animation:pop .3s}
+.support.on{display:flex}
+.support svg{color:var(--teal-d);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.danger{display:none;background:var(--coral-l);border:1.5px solid #efb8b0;border-radius:14px;padding:14px 16px;margin-top:12px;animation:pop .3s}
+.danger.on{display:block}
+.danger a{font-weight:700;color:#a42e1f}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #a9c4c1;border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--ink2);background:#f8fcfb}
+.drop:hover{border-color:var(--teal);background:var(--teal-l)}
+.drop svg{width:1.8em;height:1.8em;color:var(--teal)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs div{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(10,37,64,.8);color:#fff;font-size:14px;line-height:1}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.err{color:#a42e1f;background:var(--coral-l);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:600;display:none}
+.err.on{display:block}
+.sum{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sum div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
+.sum div:last-child{border:0}
+.sum dt{color:var(--muted);font-weight:600}.sum dd{margin:0;word-break:break-word;white-space:pre-wrap}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.95rem;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.fin{text-align:center}
+.fin .ok{width:72px;height:72px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;margin:0 auto 14px}
+.fin .ok svg{width:36px;height:36px}
+.code{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--lamp);border-radius:16px;padding:14px 20px;margin:16px 0;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,6vw,2.2rem);letter-spacing:.06em}
+.code button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:.85rem;font-family:var(--body);font-weight:600;letter-spacing:0}
+.note{background:#FFF6DF;border-radius:12px;padding:12px 14px;color:#6b4a06;font-size:.94rem;text-align:left;margin-top:12px}
+
+/* ---------- Status ---------- */
+.lookup{display:flex;gap:10px}
+.lookup .in{font-family:var(--head);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:520px){.lookup{flex-direction:column}}
+.track{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 8px;position:relative}
+.track::before{content:"";position:absolute;top:14px;left:12.5%;right:12.5%;height:3px;background:var(--line)}
+.track div{text-align:center;font-size:.82rem;font-weight:600;color:var(--muted);position:relative}
+.track i{display:block;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto 6px;position:relative;z-index:1}
+.track .d i{background:var(--teal);border-color:var(--teal)}
+.track .d{color:var(--ink)}
+.track .c i{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 0 6px rgba(247,179,43,.28)}
+.track .c{color:var(--ink)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--teal-l);color:var(--teal-d)}
+.badge.Tinggi{background:var(--coral-l);color:#a42e1f}.badge.Sedang{background:#FFF1D1;color:#8a5a05}.badge.Rendah{background:#E6EEF6;color:var(--ink2)}
+.badge.Baru{background:var(--ink);color:#fff}.badge.Dibaca{background:#E6EEF6;color:var(--ink2)}.badge.Diproses{background:#FFF1D1;color:#8a5a05}.badge.Selesai{background:#DDF3E8;color:#16724c}
+.thread{display:grid;gap:10px;margin:14px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.95rem;white-space:pre-wrap;word-break:break-word}
+.msg small{display:block;font-size:.72rem;opacity:.7;margin-top:4px}
+.msg.p{background:var(--ink);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.msg.o{background:var(--teal-l);justify-self:start;border-bottom-left-radius:4px}
+.box{background:var(--foam);border-radius:14px;padding:14px 16px;margin-top:14px}
+.box b{display:block;font-size:.86rem;color:var(--muted);margin-bottom:2px}
+
+/* ---------- Kenali ---------- */
+.acc{display:grid;gap:10px;max-width:780px;margin:0 auto}
+details{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+details[open]{border-color:var(--teal)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary svg{color:var(--teal)}
+summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details .in-d{padding:0 18px 18px 52px;color:var(--ink2)}
+details .in-d h4{margin:12px 0 4px;font-size:.9rem;color:var(--ink)}
+details ul{padding-left:18px}
+.help{max-width:780px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.help a{display:block;background:var(--ink);color:#fff;text-decoration:none;border-radius:16px;padding:18px}
+.help a b{display:block;font-family:var(--head);font-size:1.15rem}
+.help a span{color:#bcd0e2;font-size:.9rem}
+
+/* ---------- Petugas ---------- */
+.login{max-width:420px;margin:30px auto 0;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:30px}
+.login .lock{width:56px;height:56px;border-radius:16px;background:var(--ink);color:var(--lamp);display:grid;place-items:center;margin-bottom:14px}
+.login h1{font-size:1.7rem;font-weight:800}
+.dash-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.dash-head h1{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+.dash-head p{color:var(--muted);font-size:.94rem}
+.band{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.band div{padding:18px 20px;border-right:1px solid var(--line)}
+.band div:last-child{border:0}
+.band b{display:block;font-family:var(--head);font-size:2.2rem;font-weight:800;line-height:1}
+.band span{color:var(--muted);font-size:.9rem;font-weight:600}
+.band .hot b{color:var(--coral)}
+@media(max-width:640px){.band{grid-template-columns:1fr 1fr}.band div:nth-child(2){border-right:0}.band div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.charts{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:800px){.charts{grid-template-columns:1fr}}
+.cbox{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:18px 20px}
+.cbox h3{font-size:1rem;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:130px 1fr 28px;gap:10px;align-items:center;font-size:.86rem;margin:6px 0}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--teal);min-width:3px}
+.bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin:8px 0 14px}
+@media(max-width:860px){.filters{grid-template-columns:1fr 1fr}.filters .in:first-child{grid-column:1/-1}}
+.tbl{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;padding:12px 14px;background:#F6FAF9;color:var(--muted);font-size:.8rem;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr.rw{cursor:pointer}.tbl tr.rw:hover td{background:#F6FBFA}
+.tbl tr.fresh td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
+.tbl .idc{font-family:var(--head);font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-left:6px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.tbl thead{display:none}.tbl tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.tbl td{display:inline-block;border:0;padding:2px 8px 2px 0}.tbl td.h{display:none}}
+.drawer-bg{position:fixed;inset:0;background:rgba(7,27,51,.55);z-index:90;display:none}
+.drawer-bg.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:#fff;z-index:91;overflow:auto;padding:22px 22px calc(40px + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .28s ease}
+.drawer.on{transform:none}
+.drawer h2{font-size:1.5rem;font-weight:800}
+.dx{float:right;border:0;background:var(--foam);border-radius:50%;width:38px;height:38px;font-size:1.2rem}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:14px 0;font-size:.93rem}
+.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;word-break:break-word}
+.story{background:var(--foam);border-radius:14px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.warnbox{background:var(--coral-l);color:#a42e1f;border-radius:12px;padding:10px 14px;font-weight:700;margin:12px 0}
+.evi{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.evi button{width:90px;height:90px;border-radius:12px;border:1.5px dashed #a9c4c1;background:#f8fcfb;font-size:.78rem;color:var(--ink2);overflow:hidden;padding:0}
+.evi img{width:100%;height:100%;object-fit:cover}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:120;display:none;place-items:center;padding:20px}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;border-radius:10px}
+
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem;text-align:center}
+@media print{.top,.bnav,.quick,.nav-btns,footer{display:none}}
+</style>
+</head>
+<body>
+
+<div class="demo" id="demoBar">MODE DEMO — data hanya tersimpan di peramban ini. Isi CONFIG.API_URL agar tersambung ke Spreadsheet. Login petugas demo: admin / admin123</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#beranda" aria-label="SUAR NALA, ke beranda">
+      <img class="logo" id="logoImg" alt="" width="40" height="40" referrerpolicy="no-referrer" hidden>
+      <span id="logoFallback"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A2540"/><path d="M16 33l2.5-14h3L24 33z" fill="#fff"/><path d="M17.3 26h5.4M16.7 29.5h6.6" stroke="#0A2540" stroke-width="1.6"/><rect x="17.5" y="13.5" width="5" height="5" rx="1" fill="#F7B32B"/><path d="M17 13.5l3-3 3 3z" fill="#fff"/><path d="M6 17l9 1.5M34 17l-9 1.5" stroke="#F7B32B" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span><b>SUAR NALA</b><small>Suara Aman Untuk Rekan</small></span>
+    </a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#beranda" data-r="beranda">Beranda</a>
+      <a href="#lapor" data-r="lapor">Buat laporan</a>
+      <a href="#cek" data-r="cek">Cek laporan</a>
+      <a href="#kenali" data-r="kenali">Kenali &amp; bantuan</a>
+      <a href="#petugas" data-r="petugas" class="staff">Petugas</a>
+    </nav>
+  </div>
+</header>
+
+<button class="quick" id="quickExit" title="Tekan Esc dua kali" aria-label="Keluar cepat dari halaman ini">
+  <svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg> Keluar cepat
+</button>
+
+<main>
+<!-- ===================== BERANDA ===================== -->
+<section class="view" id="v-beranda">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ada yang mengganggumu? Ceritakan di sini.</h1>
+        <p class="lead">Ruang aman untuk melaporkan perundungan, pelecehan, kekerasan, narkoba, dan pelanggaran lain di sekolah dan asrama SMAN Taruna Nala Jawa Timur. Kamu tidak perlu menyebut nama.</p>
+        <div class="btns">
+          <a class="btn lamp" href="#lapor"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Mulai melapor</a>
+          <a class="btn ghost" href="#cek">Cek laporanku</a>
+        </div>
+        <div class="promises">
+          <span><svg class="i" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20C5 20 1 12 1 12a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg> Boleh tanpa nama</span>
+          <span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Hanya dibaca petugas berwenang</span>
+          <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Dipantau lewat kode</span>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 440">
+          <defs>
+            <linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#F7B32B" stop-opacity=".0"/><stop offset=".15" stop-color="#F7B32B" stop-opacity=".55"/><stop offset="1" stop-color="#F7B32B" stop-opacity="0"/></linearGradient>
+            <linearGradient id="bg2" x1="1" x2="0"><stop offset="0" stop-color="#F7B32B" stop-opacity=".0"/><stop offset=".15" stop-color="#F7B32B" stop-opacity=".55"/><stop offset="1" stop-color="#F7B32B" stop-opacity="0"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#F7B32B" stop-opacity=".8"/><stop offset="1" stop-color="#F7B32B" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g fill="#fff"><circle class="star" cx="50" cy="40" r="1.6"/><circle class="star" cx="120" cy="80" r="1.2" style="animation-delay:-1s"/><circle class="star" cx="330" cy="50" r="1.8" style="animation-delay:-2s"/><circle class="star" cx="370" cy="130" r="1.2" style="animation-delay:-3s"/><circle class="star" cx="80" cy="150" r="1.4" style="animation-delay:-1.5s"/><circle class="star" cx="290" cy="110" r="1.2" style="animation-delay:-2.5s"/></g>
+          <circle cx="200" cy="128" r="70" fill="url(#glow)"/>
+          <g class="beam"><polygon points="200,122 -40,70 -40,190" fill="url(#bg2)"/><polygon points="200,122 440,70 440,190" fill="url(#bg1)"/></g>
+          <g>
+            <path d="M172 376 183 168h34l11 208z" fill="#fff"/>
+            <path d="M178 300h44l-2 34h-40zM183 210h34l-1.5 30h-31z" fill="#D94B3A"/>
+            <path d="M178 150h44v18h-44z" fill="#12476B"/>
+            <rect x="184" y="108" width="32" height="42" rx="4" fill="#F7B32B"/>
+            <rect x="196" y="116" width="8" height="26" fill="#fff" opacity=".6"/>
+            <path d="M178 108h44l-22-24z" fill="#0A2540" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="200" cy="80" r="3.5" fill="#fff"/>
+            <rect x="170" y="150" width="60" height="6" rx="3" fill="#fff"/>
+          </g>
+          <path d="M120 380q40-26 80-8t80 8l20 60H100z" fill="#16314D"/>
+          <g class="wave1"><path d="M-30 392q40-14 80 0t80 0 80 0 80 0 80 0 80 0v60H-30z" fill="#12476B"/></g>
+          <g class="wave2"><path d="M-30 412q40-12 80 0t80 0 80 0 80 0 80 0 80 0v40H-30z" fill="#13807B" opacity=".9"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="sos"><div class="wrap">
+    <b>Sedang dalam bahaya sekarang?</b>
+    <span>Minta tolong guru jaga / pembina asrama terdekat, atau telepon <a href="tel:110">110</a> (gratis, 24 jam).</span>
+  </div></div>
+
+  <div class="wrap pad">
+    <h2 class="sec-title">Apa saja yang bisa dilaporkan</h2>
+    <p class="sec-sub">Kalau kamu ragu apakah kejadiannya "cukup serius", tetap laporkan. Petugas yang menilai, bukan kamu.</p>
+    <div class="chips" id="homeChips"></div>
+
+    <h2 class="sec-title" style="margin-top:56px">Setelah kamu melapor</h2>
+    <ol class="flow">
+      <li><span class="n">1</span><div><h3>Kamu mendapat kode laporan</h3><p>Simpan kode itu. Hanya kode itulah yang menghubungkanmu dengan laporan, jadi kamu tetap anonim.</p></div></li>
+      <li><span class="n">2</span><div><h3>Petugas yang berwenang diberi tahu</h3><p>Notifikasi dikirim ke email guru BK, kesiswaan, atau pembina yang menangani jenis kasusmu.</p></div></li>
+      <li><span class="n">3</span><div><h3>Laporan dibaca dan ditindaklanjuti</h3><p>Pantau perkembangannya di menu <a href="#cek">Cek laporan</a>. Petugas bisa membalas dan meminta keterangan tambahan.</p></div></li>
+      <li><span class="n">4</span><div><h3>Penanganan dan pendampingan</h3><p>Korban mendapat pendampingan. Identitas pelapor tidak diumumkan ke siapa pun di luar yang berwenang.</p></div></li>
+    </ol>
+
+    <div class="cta-band">
+      <h2>Satu laporan bisa menjaga banyak teman.</h2>
+      <a class="btn lamp" href="#lapor">Buat laporan sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAPOR ===================== -->
+<section class="view" id="v-lapor">
+  <div class="wrap pad">
+    <div class="page-head">
+      <h1>Buat laporan</h1>
+      <p>Sekitar 3–5 menit. Tidak ada jawaban yang salah. Kamu boleh berhenti kapan saja dan tidak ada data yang disimpan sebelum kamu menekan Kirim.</p>
+    </div>
+    <div class="panel" id="wizard"></div>
+  </div>
+</section>
+
+<!-- ===================== CEK ===================== -->
+<section class="view" id="v-cek">
+  <div class="wrap pad">
+    <div class="page-head">
+      <h1>Cek laporanku</h1>
+      <p>Masukkan kode laporan yang kamu terima saat melapor (contoh: SUAR-7K3M9Q).</p>
+    </div>
+    <div class="panel">
+      <form class="lookup" id="lookupForm">
+        <label class="sr" for="kodeIn">Kode laporan</label>
+        <input class="in" id="kodeIn" placeholder="SUAR-XXXXXX" autocomplete="off" maxlength="14">
+        <button class="btn dark" type="submit">Cari</button>
+      </form>
+      <div class="err" id="lookupErr"></div>
+      <div id="lookupOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KENALI ===================== -->
+<section class="view" id="v-kenali">
+  <div class="wrap pad">
+    <div class="page-head">
+      <h1>Kenali &amp; bantuan</h1>
+      <p>Pelajari tanda-tandanya, apa yang bisa kamu lakukan, dan ke mana mencari teman bicara.</p>
+    </div>
+    <div class="acc" id="acc"></div>
+    <div class="help">
+      <a href="tel:110"><b>Telepon 110</b><span>Darurat, gratis, 24 jam</span></a>
+      <a href="https://wa.me/628111129129" target="_blank" rel="noopener"><b>SAPA 129</b><span>Layanan pengaduan kekerasan anak &amp; perempuan. WhatsApp 08111-129-129</span></a>
+      <a href="#lapor"><b>Lapor ke sekolah</b><span>Langsung ke petugas yang berwenang di sini</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PETUGAS ===================== -->
+<section class="view" id="v-petugas">
+  <div class="wrap pad" id="staffRoot"></div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> SUAR NALA (Suara Aman Untuk Rekan) · <span id="schoolFoot"></span>. Dikelola oleh pihak sekolah. Jika kamu dalam bahaya, hubungi 110.</div></footer>
+
+<nav class="bnav" aria-label="Menu bawah">
+  <a href="#beranda" data-r="beranda"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+  <a href="#lapor" data-r="lapor" class="cta"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Lapor</a>
+  <a href="#cek" data-r="cek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Cek</a>
+  <a href="#kenali" data-r="kenali"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Bantuan</a>
+  <a href="#petugas" data-r="petugas"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Petugas</a>
+</nav>
+
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-label="Detail laporan"></aside>
+<div class="lb" id="lb"><img alt="Bukti"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   KONFIGURASI — ubah bagian ini saja
+   ===================================================================== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbzkEt8Q_TI9RRaksBjS2gq4vgEIQ8LtCcwyYmExOfFb39WuQlyuMZRz9RvEzBkm23lL/exec',   // ← tempel URL Web App Apps Script (…/exec). Kosong = MODE DEMO
+  SCHOOL: 'SMAN Taruna Nala Jawa Timur',
+  LOGO: 'https://lh3.googleusercontent.com/d/1erlU3Wwr8NuIusv6FXvG3qahEv7D1eQL', // logo sekolah/aplikasi
+  PHONE_JAGA: '',   // nomor guru jaga/pembina asrama, mis. '0812xxxxxxx' (opsional)
+  EXIT_URL: 'https://www.google.com/'
+};
+const DEMO = !CONFIG.API_URL;
+
+/* ===================== UTIL ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = {
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/>',
+  pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/>',
+  smoke:'<path d="M18 12H2v4h16z"/><path d="M22 12v4M18 8c0-1.5 1-1.5 1-3M14 8c0-1.5 1-1.5 1-3"/>',
+  wine:'<path d="M8 22h8M12 15v7M7 3h10l-1 7a4 4 0 0 1-8 0z"/>',
+  wallet:'<path d="M20 7H5a2 2 0 0 1 0-4h13v4z"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1"/>',
+  dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>',
+  more:'<circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+const CATS = [
+  {k:'perundungan', l:'Perundungan', d:'Diejek, dikucilkan, dipermalukan, atau dipaksa berulang kali.', i:'users',
+   s:'Terima kasih sudah berani bercerita. Perundungan bukan salahmu, dan kamu tidak harus menghadapinya sendirian.',
+   def:'Perilaku menyakiti secara fisik, verbal, atau sosial yang dilakukan berulang oleh orang yang merasa lebih kuat atau lebih berkuasa, termasuk senioritas dan "tradisi" asrama.',
+   tanda:['Diejek, dihina, diberi julukan merendahkan','Dikucilkan atau disebarkan gosip','Disuruh-suruh atau dihukum di luar aturan resmi','Dipermalukan di depan orang lain atau di media sosial'],
+   aksi:['Catat kapan, di mana, dan siapa yang terlibat','Simpan bukti pesan atau foto bila ada','Cerita ke orang dewasa yang kamu percaya atau lapor lewat sini']},
+  {k:'kekerasan_fisik', l:'Kekerasan fisik', d:'Dipukul, ditendang, didorong, atau dihukum fisik di luar aturan.', i:'zap',
+   s:'Keselamatanmu yang utama. Jika ada luka, segera minta tolong ke petugas kesehatan atau guru jaga.',
+   def:'Tindakan menyakiti tubuh seseorang: memukul, menendang, mendorong, menampar, atau hukuman fisik yang tidak dibenarkan.',
+   tanda:['Luka, lebam, atau nyeri yang tidak wajar','Takut bertemu orang tertentu','Menyembunyikan badan atau luka'],
+   aksi:['Segera cari tempat aman dan minta pertolongan','Periksakan luka ke UKS atau petugas kesehatan','Laporkan agar ada tindakan perlindungan']},
+  {k:'kekerasan_seksual', l:'Kekerasan seksual', d:'Disentuh, dipaksa, atau diperlakukan secara seksual tanpa persetujuan.', i:'shield',
+   s:'Kamu tidak salah. Apa pun yang terjadi, kamu tidak perlu membuktikan apa pun sekarang. Isi seperlunya, kamu bisa berhenti kapan saja.',
+   def:'Setiap tindakan seksual tanpa persetujuan, termasuk sentuhan, paksaan, ancaman, atau penyebaran konten intim.',
+   tanda:['Diraba, dipeluk, atau dicium tanpa mau','Dipaksa melihat atau mengirim konten seksual','Diancam agar diam'],
+   aksi:['Pergi ke tempat yang aman dan hubungi orang dewasa yang kamu percaya','Jangan mandi atau mengganti pakaian bila kejadian baru terjadi, supaya bukti terjaga','Laporan jenis ini diprioritaskan dan dijaga ketat kerahasiaannya']},
+  {k:'pelecehan', l:'Pelecehan', d:'Komentar, siulan, pesan, atau perlakuan tidak pantas yang membuatmu tidak nyaman.', i:'chat',
+   s:'Rasa tidak nyamanmu valid. Kamu berhak merasa aman, di kelas, asrama, maupun dunia maya.',
+   def:'Perilaku bernuansa seksual atau merendahkan yang tidak diinginkan, secara lisan, tulisan, isyarat, atau daring.',
+   tanda:['Komentar tentang tubuh atau candaan seksual','Pesan atau gambar tidak pantas','Dilihat atau diikuti terus-menerus'],
+   aksi:['Katakan "berhenti" bila aman, atau menjauh','Tangkap layar pesan sebagai bukti','Laporkan, jangan tunggu sampai makin parah']},
+  {k:'narkoba', l:'Narkoba', d:'Penggunaan, penyimpanan, atau peredaran narkotika dan obat terlarang.', i:'pill',
+   s:'Melapor adalah bentuk peduli, baik pada temanmu maupun pada lingkungan sekolah.',
+   def:'Memakai, menyimpan, atau mengedarkan narkotika, psikotropika, dan obat-obatan terlarang atau disalahgunakan.',
+   tanda:['Barang mencurigakan di lemari atau kamar','Perubahan perilaku drastis','Ajakan mencoba atau membeli barang terlarang'],
+   aksi:['Jangan menyentuh atau menyimpan barangnya','Catat siapa, kapan, dan di mana','Laporkan, identitasmu dilindungi']},
+  {k:'merokok', l:'Merokok / vape', d:'Merokok, vape, atau membawa rokok di lingkungan sekolah dan asrama.', i:'smoke',
+   s:'Terima kasih sudah peduli pada lingkungan yang sehat.',
+   def:'Merokok, memakai rokok elektrik, atau membawa produk tembakau di area sekolah dan asrama.',
+   tanda:['Bau asap di kamar mandi atau sudut sepi','Menemukan rokok atau perangkat vape'],
+   aksi:['Catat lokasi dan waktu','Laporkan agar bisa dibina, bukan sekadar dihukum']},
+  {k:'miras', l:'Minuman keras', d:'Membawa atau meminum alkohol.', i:'wine', s:'Terima kasih sudah melapor. Ini dilakukan demi keselamatan bersama.',
+   def:'Membawa, menyimpan, atau meminum minuman beralkohol.',tanda:['Bau alkohol','Botol tersembunyi'],aksi:['Jangan ikut mengonsumsi','Laporkan lokasi dan waktunya']},
+  {k:'pencurian', l:'Pencurian / pemerasan', d:'Barang diambil, dipalak, atau dipaksa memberi uang.', i:'wallet', s:'Kehilanganmu nyata dan layak ditangani. Terima kasih sudah melapor.',
+   def:'Mengambil barang tanpa izin, atau memaksa seseorang menyerahkan uang atau barang (palak).',tanda:['Barang hilang berulang','Dipaksa "iuran" atau meminjamkan uang'],aksi:['Catat barang, waktu, dan lokasi','Laporkan, jangan membalas sendiri']},
+  {k:'perjudian', l:'Perjudian', d:'Taruhan, judi kartu, atau judi daring.', i:'dice', s:'Terima kasih sudah melapor.',
+   def:'Bertaruh uang atau barang, termasuk judi daring.',tanda:['Taruhan antar teman','Meminjam uang berulang tanpa alasan jelas'],aksi:['Simpan bukti bila ada','Laporkan agar bisa dibina']},
+  {k:'lainnya', l:'Lainnya', d:'Kejadian lain yang membuatmu tidak aman atau tidak nyaman.', i:'more', s:'Ceritakan saja dengan kata-katamu sendiri. Petugas akan membantu mengarahkan.',
+   def:'Hal lain yang membahayakan atau membuatmu tidak nyaman.',tanda:['Perasaan tidak aman yang sulit dijelaskan'],aksi:['Ceritakan seapa adanya']}
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const LOKASI = ['Asrama / kamar','Kelas','Kantin','Lapangan','Kamar mandi','Perjalanan / di luar sekolah','Dunia maya / media sosial','Tempat lain'];
+const KAPAN = ['Hari ini','Kemarin','Minggu ini','Bulan ini','Lebih lama','Terjadi terus-menerus'];
+const PERAN = ['Saya korbannya','Saya melihat langsung','Saya mendengar dari teman','Saya mendampingi korban'];
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
+const fmt = iso => { try { return new Date(iso).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) } catch(e){ return iso } };
+const fmtD = iso => { try { return new Date(iso).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) } catch(e){ return iso } };
+
+/* ===================== API (dengan MODE DEMO) ===================== */
+async function api(action, data = {}) {
+  if (DEMO) return demoApi(action, data);
+  let res;
+  try {
+    res = await fetch(CONFIG.API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action, ...data }) });
+  } catch (e) { throw new Error('Tidak bisa terhubung. Periksa sinyal internetmu lalu coba lagi.'); }
+  let j;
+  try { j = await res.json(); } catch (e) { throw new Error('Server tidak merespons dengan benar. Coba lagi sebentar lagi.'); }
+  if (!j.ok) {
+    if (j.error === 'SESI_HABIS') { Staff.logout(true); throw new Error('Sesi berakhir. Silakan masuk lagi.'); }
+    throw new Error(j.error || 'Terjadi kesalahan.');
+  }
+  return j;
+}
+
+const DB = {
+  load(){ try { return JSON.parse(localStorage.getItem('nala_demo')) || null } catch(e){ return null } },
+  save(d){ try { localStorage.setItem('nala_demo', JSON.stringify(d)) } catch(e){} }
+};
+function demoSeed(){
+  const now = Date.now(), d = n => new Date(now - n*864e5).toISOString();
+  const mk = (id,kat,st,pr,lok,kr,n,extra={}) => ({id,waktu:d(n),kategori:kat,kategoriLabel:CAT[kat].l,prioritas:pr,status:st,peran:'Saya korbannya',anonim:true,nama:'',kelas:'',kontak:'',kapan:'Minggu ini',tanggal:'',lokasi:lok,lokasiDetail:'',kronologi:kr,pelaku:'',korban:'',berulang:'Berulang',tidakAman:false,bukti:[],catatanPublik:'',catatanInternal:'',penanggungJawab:'',diperbarui:d(n),pesanBaru:false,...extra});
+  return { r:[
+    mk('SUAR-DEMO01','perundungan','Baru','Sedang','Asrama / kamar','Sejak dua minggu lalu beberapa senior memaksa saya membersihkan kamar mereka dan mengejek saya setiap malam.',0.2,{pesanBaru:true}),
+    mk('SUAR-DEMO02','merokok','Diproses','Rendah','Kamar mandi','Sering tercium asap rokok di kamar mandi lantai 2 setelah jam belajar malam.',3,{catatanPublik:'Laporan diterima. Pembina asrama melakukan patroli dan pembinaan.',penanggungJawab:'Pembina Asrama'}),
+    mk('SUAR-DEMO03','pelecehan','Selesai','Tinggi','Dunia maya / media sosial','Ada akun yang mengirim komentar tidak pantas ke teman perempuan saya.',9,{catatanPublik:'Sudah ditangani oleh BK bersama orang tua. Terima kasih sudah melapor.',peran:'Saya melihat langsung'}),
+    mk('SUAR-DEMO04','kekerasan_fisik','Dibaca','Tinggi','Lapangan','Teman saya dipukul perutnya saat latihan karena dianggap lambat.',1,{peran:'Saya melihat langsung',tidakAman:true})
+  ], m:[{id:'SUAR-DEMO02',dari:'Petugas',nama:'Pembina Asrama',pesan:'Terima kasih. Apakah masih terjadi malam ini?',waktu:d(2)}] };
+}
+function demoApi(action, p){
+  return new Promise((res, rej) => setTimeout(() => {
+    let db = DB.load(); if (!db) { db = demoSeed(); DB.save(db); }
+    const find = id => db.r.find(x => x.id === String(id||'').toUpperCase().trim());
+    const thread = id => db.m.filter(x => x.id === id);
+    const ok = o => res({ ok:true, ...o });
+    const fail = m => rej(new Error(m));
+    if (action === 'submit') {
+      const x = p.payload, id = 'SUAR-' + Math.random().toString(36).slice(2,8).toUpperCase(), k = CAT[x.kategori];
+      db.r.unshift({ id, waktu:new Date().toISOString(), kategori:x.kategori, kategoriLabel:k.l, prioritas:x.tidakAman?'Tinggi':({kekerasan_fisik:'Tinggi',kekerasan_seksual:'Tinggi',pelecehan:'Tinggi',narkoba:'Tinggi',merokok:'Rendah',perjudian:'Rendah'}[x.kategori]||'Sedang'), status:'Baru', peran:x.peran, anonim:x.anonim, nama:x.anonim?'':x.nama, kelas:x.anonim?'':x.kelas, kontak:x.anonim?'':x.kontak, kapan:x.kapan, tanggal:x.tanggal, lokasi:x.lokasi, lokasiDetail:x.lokasiDetail, kronologi:x.kronologi, pelaku:x.pelaku, korban:x.korban, berulang:x.berulang, tidakAman:x.tidakAman, bukti:[], buktiPreview:(x.foto||[]).map(f=>'data:image/jpeg;base64,'+f.data).slice(0,1), catatanPublik:'', catatanInternal:'', penanggungJawab:'', diperbarui:new Date().toISOString(), pesanBaru:false });
+      DB.save(db); return ok({ id });
+    }
+    if (action === 'status') { const r = find(p.id); if (!r) return fail('Kode laporan tidak ditemukan. Periksa kembali penulisannya.'); return ok({ laporan:{id:r.id,status:r.status,kategoriLabel:r.kategoriLabel,waktu:r.waktu,catatanPublik:r.catatanPublik}, pesan:thread(r.id) }); }
+    if (action === 'reply') { const r = find(p.id); if (!r) return fail('Kode laporan tidak ditemukan.'); db.m.push({id:r.id,dari:'Pelapor',nama:'',pesan:p.pesan,waktu:new Date().toISOString()}); r.pesanBaru = true; DB.save(db); return ok({ pesan:thread(r.id) }); }
+    if (action === 'login') { if (p.username === 'admin' && p.password === 'admin123') return ok({ token:'demo', user:{nama:'Administrator (demo)',peran:'Administrator'} }); return fail('Username atau kata sandi salah.'); }
+    if (action === 'logout') return ok({});
+    if (p.token !== 'demo') return fail('SESI_HABIS');
+    if (action === 'list') return ok({ laporan:db.r });
+    if (action === 'detail') { const r = find(p.id); if (r.status==='Baru') r.status='Dibaca'; r.pesanBaru=false; DB.save(db); return ok({ laporan:r, pesan:thread(r.id) }); }
+    if (action === 'update') { const r = find(p.id); Object.assign(r,{status:p.status,catatanPublik:p.catatanPublik,catatanInternal:p.catatanInternal,penanggungJawab:p.penanggungJawab,diperbarui:new Date().toISOString()}); DB.save(db); return ok({ laporan:r }); }
+    if (action === 'message') { const r = find(p.id); db.m.push({id:r.id,dari:'Petugas',nama:'Petugas',pesan:p.pesan,waktu:new Date().toISOString()}); DB.save(db); return ok({ pesan:thread(r.id) }); }
+    if (action === 'evidence') { const r = find(p.id); return ok({ data:(r.buktiPreview||[])[0] || '' }); }
+    fail('Aksi tidak dikenal.');
+  }, 450));
+}
+
+/* ===================== ROUTER ===================== */
+const ROUTES = ['beranda','lapor','cek','kenali','petugas'];
+function route(){
+  let h = (location.hash || '#beranda').slice(1);
+  if (!ROUTES.includes(h)) h = 'beranda';
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + h));
+  $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === h));
+  window.scrollTo({ top:0 });
+  if (h === 'lapor' && !Wiz.started) Wiz.render();
+  if (h === 'petugas') Staff.enter();
+  else Staff.stopPoll();
+  closeDrawer();
+}
+window.addEventListener('hashchange', route);
+
+/* ===================== KELUAR CEPAT ===================== */
+function quickExit(){
+  try { Wiz.reset(); } catch(e){}
+  document.body.innerHTML = '';
+  location.replace(CONFIG.EXIT_URL);
+}
+$('#quickExit').addEventListener('click', quickExit);
+let escAt = 0;
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('#drawer').classList.contains('on') || $('#lb').classList.contains('on')) { closeDrawer(); $('#lb').classList.remove('on'); return; }
+  if (Date.now() - escAt < 700) quickExit();
+  escAt = Date.now();
+});
+
+/* ===================== BERANDA ===================== */
+$('#homeChips').innerHTML = CATS.map(c => `<span class="chip">${ic(c.i)}${esc(c.l)}</span>`).join('');
+(function applyLogo(){
+  const img = $('#logoImg');
+  if (!CONFIG.LOGO) { $('#favicon').remove(); $('#touchicon').remove(); return; }
+  img.onload = () => { img.hidden = false; $('#logoFallback').style.display = 'none'; };
+  img.onerror = () => { img.hidden = true; };
+  img.src = CONFIG.LOGO;
+  $('#favicon').href = CONFIG.LOGO; $('#touchicon').href = CONFIG.LOGO;
+})();
+$('#schoolFoot').textContent = CONFIG.SCHOOL;
+$('#yr').textContent = new Date().getFullYear();
+if (DEMO) $('#demoBar').style.display = 'block';
+
+/* ===================== WIZARD LAPOR ===================== */
+const Wiz = {
+  started:false, step:0, S:null, busy:false,
+  init(){ return { peran:'', anonim:true, nama:'', kelas:'', kontak:'', kategori:'', tidakAman:null, kapan:'', tanggal:'', lokasi:'', lokasiDetail:'', kronologi:'', pelaku:'', korban:'', berulang:'', foto:[], setuju:false }; },
+  reset(){ this.S = this.init(); this.step = 0; this.started = false; },
+  render(){
+    if (!this.S) this.S = this.init();
+    this.started = true;
+    const root = $('#wizard'), S = this.S;
+    const labels = ['Tentang kamu','Kejadian','Rincian','Kirim'];
+    const bar = `<div class="steps" aria-label="Langkah ${this.step+1} dari 4">${labels.map((l,i)=>`<div class="${i<this.step?'done':i===this.step?'now':''}">${i+1}. ${l}</div>`).join('')}</div>`;
+    let body = '';
+    if (this.step === 0) body = `
+      <div class="q">Kamu melapor sebagai siapa?</div>
+      <p class="hint">Ini membantu petugas memahami situasinya.</p>
+      <div class="f"><div class="pills" role="radiogroup" aria-label="Peran pelapor">${PERAN.map(p=>`<button type="button" class="pill ${S.peran===p?'sel':''}" role="radio" aria-checked="${S.peran===p}" data-peran="${esc(p)}">${p}</button>`).join('')}</div></div>
+      <label class="switch f"><input type="checkbox" id="anon" ${S.anonim?'checked':''}><span class="tr"></span><span><b>Rahasiakan identitasku</b><small>Namamu tidak dikirim. Petugas tetap menindaklanjuti laporanmu.</small></span></label>
+      <div id="idBox" style="display:${S.anonim?'none':'block'}">
+        <div class="row2"><div class="f"><label for="nama">Nama</label><input class="in" id="nama" data-b="nama" value="${esc(S.nama)}" autocomplete="off"></div>
+        <div class="f"><label for="kelas">Kelas / asrama <span class="opt">(boleh kosong)</span></label><input class="in" id="kelas" data-b="kelas" value="${esc(S.kelas)}" autocomplete="off"></div></div>
+        <div class="f"><label for="kontak">Nomor WhatsApp / kontak <span class="opt">(boleh kosong, hanya untuk dihubungi petugas)</span></label><input class="in" id="kontak" data-b="kontak" value="${esc(S.kontak)}" autocomplete="off" inputmode="tel"></div>
+      </div>`;
+    if (this.step === 1) body = `
+      <div class="q">Apa yang terjadi?</div>
+      <p class="hint">Pilih yang paling mendekati. Kalau bingung, pilih "Lainnya".</p>
+      <div class="cats" role="radiogroup" aria-label="Jenis kejadian">${CATS.map(c=>`<button type="button" class="cat ${S.kategori===c.k?'sel':''}" role="radio" aria-checked="${S.kategori===c.k}" data-kat="${c.k}">${ic(c.i)}<b>${c.l}</b><small>${c.d}</small></button>`).join('')}</div>
+      <div class="support ${S.kategori?'on':''}" id="support">${ic('heart')}<span id="supportTxt">${S.kategori?esc(CAT[S.kategori].s):''}</span></div>
+      <div class="f" style="margin-top:22px"><div class="lab">Apakah kamu merasa tidak aman saat ini?</div>
+        <div class="pills"><button type="button" class="pill ${S.tidakAman===true?'sel':''}" data-aman="1">Ya, Saya merasa tidak aman</button><button type="button" class="pill ${S.tidakAman===false?'sel':''}" data-aman="0">Tidak, sekarang aman</button></div>
+        <div class="danger ${S.tidakAman?'on':''}" id="danger"><b>Keselamatanmu yang pertama.</b> Pergi ke tempat ramai atau ruang guru, dan minta tolong orang dewasa terdekat. ${CONFIG.PHONE_JAGA?`Guru jaga: <a href="tel:${esc(CONFIG.PHONE_JAGA)}">${esc(CONFIG.PHONE_JAGA)}</a>. `:''}Darurat: <a href="tel:110">110</a>. Laporanmu akan ditandai prioritas tinggi.</div></div>`;
+    if (this.step === 2) body = `
+      <div class="q">Ceritakan kejadiannya</div>
+      <p class="hint">Tulis dengan kata-katamu sendiri. Isi yang kamu tahu saja, sisanya boleh dikosongkan.</p>
+      <div class="f"><div class="lab">Kapan kejadiannya?</div><div class="pills">${KAPAN.map(k=>`<button type="button" class="pill ${S.kapan===k?'sel':''}" data-kapan="${k}">${k}</button>`).join('')}</div></div>
+      <div class="row2">
+        <div class="f"><label for="tgl">Tanggal <span class="opt">(kalau ingat)</span></label><input class="in" type="date" id="tgl" data-b="tanggal" value="${esc(S.tanggal)}" max="${new Date().toISOString().slice(0,10)}"></div>
+        <div class="f"><label for="lok">Di mana?</label><select class="in" id="lok" data-b="lokasi"><option value="">Pilih tempat…</option>${LOKASI.map(l=>`<option ${S.lokasi===l?'selected':''}>${l}</option>`).join('')}</select></div>
+      </div>
+      <div class="f"><label for="lokd">Keterangan tempat <span class="opt">(mis. kamar 12, lantai 2)</span></label><input class="in" id="lokd" data-b="lokasiDetail" value="${esc(S.lokasiDetail)}" autocomplete="off"></div>
+      <div class="f"><label for="kro">Apa yang terjadi?</label><textarea class="in" id="kro" data-b="kronologi" placeholder="Apa yang terjadi, siapa yang melakukan, dan bagaimana perasaanmu…">${esc(S.kronologi)}</textarea></div>
+      <div class="row2">
+        <div class="f"><label for="plk">Siapa yang melakukannya? <span class="opt">(nama atau ciri, boleh kosong)</span></label><input class="in" id="plk" data-b="pelaku" value="${esc(S.pelaku)}" autocomplete="off"></div>
+        <div class="f"><label for="krb">Siapa korbannya? <span class="opt">(kalau bukan kamu)</span></label><input class="in" id="krb" data-b="korban" value="${esc(S.korban)}" autocomplete="off"></div>
+      </div>
+      <div class="f"><div class="lab">Apakah ini sering terjadi?</div><div class="pills">${['Baru sekali','Beberapa kali','Sering / terus-menerus','Tidak tahu'].map(k=>`<button type="button" class="pill ${S.berulang===k?'sel':''}" data-ber="${k}">${k}</button>`).join('')}</div></div>
+      <div class="f"><div class="lab">Bukti foto <span class="opt">(boleh kosong, maksimal 3)</span></div>
+        <label class="drop" for="foto">${ic('img')}<b>Ketuk untuk memilih foto</b><small>Tangkapan layar pesan, foto luka, atau barang. Data lokasi (EXIF) otomatis dihapus.</small></label>
+        <input type="file" id="foto" accept="image/*" multiple class="sr">
+        <div class="thumbs" id="thumbs"></div></div>`;
+    if (this.step === 3) body = `
+      <div class="q">Periksa sebelum mengirim</div>
+      <p class="hint">Pastikan sudah benar. Setelah dikirim, kamu mendapat kode untuk memantau dan menambah keterangan.</p>
+      <dl class="sum">
+        <div><dt>Melapor sebagai</dt><dd>${esc(S.peran)}</dd></div>
+        <div><dt>Identitas</dt><dd>${S.anonim?'Dirahasiakan (anonim)':esc([S.nama,S.kelas,S.kontak].filter(Boolean).join(' · ')||'—')}</dd></div>
+        <div><dt>Jenis</dt><dd>${esc(CAT[S.kategori].l)}${S.tidakAman?' · merasa tidak aman':''}</dd></div>
+        <div><dt>Waktu</dt><dd>${esc([S.kapan,S.tanggal].filter(Boolean).join(' · ')||'—')}</dd></div>
+        <div><dt>Tempat</dt><dd>${esc([S.lokasi,S.lokasiDetail].filter(Boolean).join(' · '))}</dd></div>
+        <div><dt>Cerita</dt><dd>${esc(S.kronologi)}</dd></div>
+        ${S.pelaku?`<div><dt>Pelaku</dt><dd>${esc(S.pelaku)}</dd></div>`:''}
+        ${S.korban?`<div><dt>Korban</dt><dd>${esc(S.korban)}</dd></div>`:''}
+        <div><dt>Foto</dt><dd>${S.foto.length?S.foto.length+' berkas':'Tidak ada'}</dd></div>
+      </dl>
+      <label class="check"><input type="checkbox" id="setuju" ${S.setuju?'checked':''}><span>Saya menulis ini sesuai yang kualami atau kuketahui, dan setuju laporan ini dibaca petugas sekolah yang berwenang.</span></label>`;
+
+    root.innerHTML = bar + body + `<div class="err" id="werr" role="alert"></div>
+      <div class="nav-btns">${this.step>0?'<button class="btn line" id="bk" type="button">Kembali</button>':'<span></span>'}
+      ${this.step<3?'<button class="btn dark" id="nx" type="button">Lanjut</button>':'<button class="btn teal" id="sd" type="button">Kirim laporan</button>'}</div>`;
+    this.bind();
+    if (this.step === 2) this.thumbs();
+  },
+  bind(){
+    const S = this.S, root = $('#wizard');
+    $$('[data-b]', root).forEach(el => el.addEventListener('input', () => S[el.dataset.b] = el.value));
+    $$('[data-peran]', root).forEach(b => b.onclick = () => { S.peran = b.dataset.peran; $$('[data-peran]',root).forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-checked',on)}); });
+    const an = $('#anon'); if (an) an.onchange = () => { S.anonim = an.checked; $('#idBox').style.display = an.checked ? 'none' : 'block'; };
+    $$('[data-kat]', root).forEach(b => b.onclick = () => {
+      S.kategori = b.dataset.kat;
+      $$('[data-kat]',root).forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-checked',on)});
+      $('#support').classList.add('on'); $('#supportTxt').textContent = CAT[S.kategori].s;
+    });
+    $$('[data-aman]', root).forEach(b => b.onclick = () => { S.tidakAman = b.dataset.aman === '1'; $$('[data-aman]',root).forEach(x=>x.classList.toggle('sel',x===b)); $('#danger').classList.toggle('on', S.tidakAman); });
+    $$('[data-kapan]', root).forEach(b => b.onclick = () => { S.kapan = b.dataset.kapan; $$('[data-kapan]',root).forEach(x=>x.classList.toggle('sel',x===b)); });
+    $$('[data-ber]', root).forEach(b => b.onclick = () => { S.berulang = b.dataset.ber; $$('[data-ber]',root).forEach(x=>x.classList.toggle('sel',x===b)); });
+    const fo = $('#foto'); if (fo) fo.onchange = async () => {
+      for (const f of [...fo.files]) {
+        if (S.foto.length >= 3) { toast('Maksimal 3 foto.'); break; }
+        try { S.foto.push(await compress(f)); } catch(e) { toast('Berkas bukan gambar yang valid.'); }
+      }
+      fo.value = ''; this.thumbs();
+    };
+    const st = $('#setuju'); if (st) st.onchange = () => S.setuju = st.checked;
+    const bk = $('#bk'); if (bk) bk.onclick = () => { this.step--; this.render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    const nx = $('#nx'); if (nx) nx.onclick = () => { const m = this.validate(); if (m) return this.err(m); this.step++; this.render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    const sd = $('#sd'); if (sd) sd.onclick = () => this.send();
+  },
+  thumbs(){
+    const t = $('#thumbs'); if (!t) return;
+    t.innerHTML = this.S.foto.map((f,i)=>`<div><img src="${f.preview}" alt="Foto bukti ${i+1}"><button type="button" aria-label="Hapus foto ${i+1}" data-rm="${i}">×</button></div>`).join('');
+    $$('[data-rm]', t).forEach(b => b.onclick = () => { this.S.foto.splice(+b.dataset.rm,1); this.thumbs(); });
+  },
+  err(m){ const e = $('#werr'); e.textContent = m; e.classList.add('on'); e.scrollIntoView({block:'center',behavior:'smooth'}); },
+  validate(){
+    const S = this.S;
+    if (this.step === 0) { if (!S.peran) return 'Pilih dulu kamu melapor sebagai siapa.'; if (!S.anonim && !S.nama.trim()) return 'Isi namamu, atau aktifkan "Rahasiakan identitasku".'; }
+    if (this.step === 1) { if (!S.kategori) return 'Pilih jenis kejadian dulu.'; }
+    if (this.step === 2) {
+      if (!S.kapan) return 'Pilih kapan kejadiannya.';
+      if (!S.lokasi) return 'Pilih tempat kejadiannya.';
+      if (S.kronologi.trim().length < 15) return 'Ceritakan kejadiannya sedikit lebih lengkap (minimal beberapa kalimat).';
+    }
+    return '';
+  },
+  async send(){
+    if (this.busy) return;
+    const S = this.S;
+    if (!S.setuju) return this.err('Centang pernyataan di atas dulu sebelum mengirim.');
+    this.busy = true; const b = $('#sd'); b.disabled = true; b.textContent = 'Mengirim…';
+    try {
+      const r = await api('submit', { payload: { ...S, foto: S.foto.map(f => ({ data:f.data })) } });
+      this.done(r.id);
+    } catch (e) { this.err(e.message); b.disabled = false; b.textContent = 'Kirim laporan'; }
+    this.busy = false;
+  },
+  done(id){
+    $('#wizard').innerHTML = `<div class="fin">
+      <div class="ok">${ic('check')}</div>
+      <div class="q">Laporanmu sudah terkirim</div>
+      <p class="hint" style="margin:0">Terima kasih sudah berani bicara. Petugas yang berwenang sudah diberi tahu.</p>
+      <div class="code"><span id="theCode">${esc(id)}</span><button type="button" id="cp">Salin</button></div>
+      <div class="note"><b>Simpan kode ini.</b> Tanpa kode, kamu tidak bisa melihat balasan petugas, dan kami juga tidak bisa mencarinya karena kamu anonim. Catat di tempat yang aman, bukan di tempat yang mudah dibaca orang lain.</div>
+      <div class="btns" style="justify-content:center;margin-top:22px"><a class="btn dark" href="#cek">Cek laporanku</a><a class="btn line" href="#beranda">Ke beranda</a></div>
+    </div>`;
+    $('#cp').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject()).then(() => toast('Kode disalin'), () => toast('Salin manual: ' + id)); };
+    this.reset(); this.started = true; this.S = this.init();
+    window.scrollTo({top:0,behavior:'smooth'});
+    // Wizard akan dibuat ulang saat membuka halaman Lapor lagi
+    window.addEventListener('hashchange', () => { this.started = false; }, { once:true });
+  }
+};
+function compress(file){
+  return new Promise((res, rej) => {
+    if (!/^image\//.test(file.type)) return rej();
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const m = 1280, k = Math.min(1, m / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', .72); URL.revokeObjectURL(u);
+      res({ data:url.split(',')[1], preview:url });
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(); };
+    img.src = u;
+  });
+}
+
+/* ===================== CEK STATUS ===================== */
+const STAGES = ['Baru','Dibaca','Diproses','Selesai'];
+const STAGE_TXT = { Baru:'Laporan diterima dan menunggu dibaca.', Dibaca:'Petugas sudah membaca laporanmu.', Diproses:'Laporanmu sedang ditangani.', Selesai:'Penanganan sudah selesai.' };
+let currentCode = '';
+$('#lookupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('#kodeIn').value.trim().toUpperCase();
+  const err = $('#lookupErr'); err.classList.remove('on');
+  if (code.length < 6) { err.textContent = 'Masukkan kode laporan lengkap.'; err.classList.add('on'); return; }
+  const btn = $('#lookupForm button'); btn.disabled = true; btn.textContent = 'Mencari…';
+  try { const r = await api('status', { id: code }); currentCode = code; renderStatus(r); }
+  catch (x) { err.textContent = x.message; err.classList.add('on'); $('#lookupOut').innerHTML = ''; }
+  btn.disabled = false; btn.textContent = 'Cari';
+});
+function threadHtml(list, me){
+  if (!list || !list.length) return '<p class="hint" style="margin:10px 0">Belum ada pesan.</p>';
+  return '<div class="thread">' + list.map(m => {
+    const mine = m.dari === me;
+    const who = m.dari === 'Petugas' ? ('Petugas' + (m.nama ? ' · ' + esc(m.nama) : '')) : 'Pelapor';
+    return `<div class="msg ${mine?'p':'o'}">${esc(m.pesan)}<small>${who} · ${esc(fmt(m.waktu))}</small></div>`;
+  }).join('') + '</div>';
+}
+function renderStatus(r){
+  const L = r.laporan, idx = STAGES.indexOf(L.status);
+  $('#lookupOut').innerHTML = `
+    <div style="margin-top:24px"><span class="badge ${esc(L.status)}">${esc(L.status)}</span> <b style="margin-left:6px">${esc(L.id)}</b></div>
+    <div class="track" aria-label="Tahap penanganan">${STAGES.map((s,i)=>`<div class="${i<idx||(i===idx&&s==='Selesai')?'d':i===idx?'c':''}"><i></i>${s}</div>`).join('')}</div>
+    <p style="text-align:center;color:var(--ink2);margin-bottom:10px">${STAGE_TXT[L.status]||''}</p>
+    <div class="box"><b>Jenis laporan</b>${esc(L.kategoriLabel)} · dikirim ${esc(fmtD(L.waktu))}</div>
+    ${L.catatanPublik?`<div class="box" style="background:var(--teal-l)"><b>Catatan dari petugas</b>${esc(L.catatanPublik)}</div>`:''}
+    <h3 style="margin-top:26px;font-size:1.15rem">Percakapan dengan petugas</h3>
+    <div id="thr">${threadHtml(r.pesan, 'Pelapor')}</div>
+    <form id="replyForm"><div class="f"><label class="sr" for="replyTxt">Tulis pesan</label>
+      <textarea class="in" id="replyTxt" style="min-height:90px" placeholder="Tambahkan keterangan, jawab pertanyaan petugas, atau ceritakan perkembangan baru…"></textarea></div>
+      <button class="btn teal" type="submit">Kirim pesan</button></form>`;
+  $('#replyForm').onsubmit = async e => {
+    e.preventDefault();
+    const t = $('#replyTxt').value.trim(); if (t.length < 2) return toast('Tulis pesannya dulu.');
+    const b = e.target.querySelector('button'); b.disabled = true;
+    try { const x = await api('reply', { id: currentCode, pesan: t }); $('#thr').innerHTML = threadHtml(x.pesan, 'Pelapor'); $('#replyTxt').value = ''; toast('Pesan terkirim'); }
+    catch (er) { toast(er.message); }
+    b.disabled = false;
+  };
+}
+
+/* ===================== KENALI ===================== */
+$('#acc').innerHTML = CATS.filter(c => c.k !== 'lainnya').map(c => `
+  <details><summary>${ic(c.i)}${esc(c.l)}</summary><div class="in-d">
+    <p>${esc(c.def)}</p>
+    <h4>Tanda-tandanya</h4><ul>${c.tanda.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <h4>Yang bisa kamu lakukan</h4><ul>${c.aksi.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  </div></details>`).join('');
+
+/* ===================== PETUGAS ===================== */
+function closeDrawer(){ $('#drawer').classList.remove('on'); $('#dbg').classList.remove('on'); }
+$('#dbg').onclick = closeDrawer;
+$('#lb').onclick = () => $('#lb').classList.remove('on');
+
+const Staff = {
+  token:null, user:null, data:[], f:{q:'',status:'',kat:'',pri:''}, timer:null, known:new Set(),
+  ss(){ try { return sessionStorage } catch(e){ return { getItem(){return null}, setItem(){}, removeItem(){} } } },
+  enter(){
+    if (!this.token) { const t = this.ss().getItem('nala_tok'), u = this.ss().getItem('nala_usr'); if (t && u) { this.token = t; try { this.user = JSON.parse(u) } catch(e){} } }
+    this.token ? this.dash() : this.loginView();
+  },
+  loginView(){
+    $('#staffRoot').innerHTML = `<div class="login">
+      ${CONFIG.LOGO?`<img class="logo-lg" src="${esc(CONFIG.LOGO)}" alt="Logo ${esc(CONFIG.SCHOOL)}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="lock">${ic('lock').replace('class="i"','class="i" style="width:28px;height:28px"')}</div>
+      <h1>Masuk petugas</h1><p class="hint">Khusus guru BK, kesiswaan, pembina asrama, dan pimpinan sekolah.</p>
+      <form id="lf" autocomplete="on">
+        <div class="f"><label for="lu">Username</label><input class="in" id="lu" autocomplete="username" autocapitalize="none" required></div>
+        <div class="f"><label for="lp">Kata sandi</label><input class="in" id="lp" type="password" autocomplete="current-password" required></div>
+        <div class="err" id="le"></div>
+        <button class="btn dark" style="width:100%;margin-top:10px" type="submit">Masuk</button>
+      </form></div>`;
+    $('#lf').onsubmit = async e => {
+      e.preventDefault(); const b = e.target.querySelector('button'), er = $('#le'); er.classList.remove('on');
+      b.disabled = true; b.textContent = 'Memeriksa…';
+      try {
+        const r = await api('login', { username: $('#lu').value, password: $('#lp').value });
+        this.token = r.token; this.user = r.user; this.ss().setItem('nala_tok', r.token); this.ss().setItem('nala_usr', JSON.stringify(r.user));
+        this.dash();
+      } catch (x) { er.textContent = x.message; er.classList.add('on'); b.disabled = false; b.textContent = 'Masuk'; }
+    };
+  },
+  async logout(silent){
+    this.stopPoll();
+    if (this.token && !silent) { try { await api('logout', { token:this.token }); } catch(e){} }
+    this.token = null; this.user = null; this.data = []; this.known = new Set();
+    this.ss().removeItem('nala_tok'); this.ss().removeItem('nala_usr');
+    closeDrawer(); document.title = 'SUAR NALA — Suara Aman Untuk Rekan · SMAN Taruna Nala Jawa Timur';
+    if (location.hash === '#petugas') this.loginView();
+  },
+  stopPoll(){ clearInterval(this.timer); this.timer = null; },
+  async dash(){
+    $('#staffRoot').innerHTML = `
+      <div class="dash-head"><div><h1>Pemantauan laporan</h1><p>${esc(this.user?this.user.nama:'')} · ${esc(this.user?this.user.peran:'')}</p></div>
+        <div class="btns"><button class="btn line sm" id="rf" type="button">Segarkan</button><button class="btn line sm" id="csv" type="button">Unduh CSV</button><button class="btn dark sm" id="lo" type="button">Keluar</button></div></div>
+      <div id="dashBody"><div class="empty">Memuat laporan…</div></div>`;
+    $('#lo').onclick = () => this.logout();
+    $('#rf').onclick = () => this.load(true);
+    $('#csv').onclick = () => this.csv();
+    await this.load(false);
+    this.stopPoll(); this.timer = setInterval(() => this.load(true, true), 60000);
+  },
+  async load(manual, quiet){
+    try {
+      const r = await api('list', { token:this.token });
+      const fresh = r.laporan.filter(x => !this.known.has(x.id));
+      if (this.known.size && fresh.length && quiet) toast(fresh.length + ' laporan baru masuk');
+      r.laporan.forEach(x => this.known.add(x.id));
+      this.data = r.laporan;
+      this.paint();
+      if (manual && !quiet) toast('Data diperbarui');
+    } catch (e) { if ($('#dashBody')) $('#dashBody').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  },
+  filtered(){
+    const f = this.f, q = f.q.toLowerCase();
+    return this.data.filter(x => (!f.status || x.status === f.status) && (!f.kat || x.kategori === f.kat) && (!f.pri || x.prioritas === f.pri)
+      && (!q || [x.id,x.kategoriLabel,x.lokasi,x.kronologi,x.nama,x.pelaku].join(' ').toLowerCase().includes(q)))
+      .sort((a,b) => (b.status==='Baru')-(a.status==='Baru') || new Date(b.waktu)-new Date(a.waktu));
+  },
+  paint(){
+    const d = this.data, c = s => d.filter(x => x.status === s).length;
+    const mendesak = d.filter(x => x.prioritas === 'Tinggi' && x.status !== 'Selesai').length;
+    const newN = c('Baru') + d.filter(x => x.pesanBaru).length;
+    document.title = (newN ? `(${newN}) ` : '') + 'Pemantauan — SUAR NALA';
+    // chart kategori & 14 hari
+    const byCat = {}; d.forEach(x => byCat[x.kategoriLabel] = (byCat[x.kategoriLabel]||0) + 1);
+    const catRows = Object.entries(byCat).sort((a,b)=>b[1]-a[1]); const mx = Math.max(1, ...catRows.map(r=>r[1]));
+    const days = [...Array(14)].map((_,i) => { const t = new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()-(13-i)); return t; });
+    const cnt = days.map(t => d.filter(x => { const w = new Date(x.waktu); return w >= t && w < new Date(t.getTime()+864e5); }).length);
+    const mc = Math.max(1, ...cnt);
+    const spark = `<svg viewBox="0 0 280 90" width="100%" role="img" aria-label="Laporan 14 hari terakhir">${cnt.map((n,i)=>`<rect x="${i*20+2}" y="${80-(n/mc)*70}" width="14" height="${Math.max(2,(n/mc)*70)}" rx="3" fill="${n?'#13807B':'#D5E3E2'}"><title>${days[i].toLocaleDateString('id-ID',{day:'numeric',month:'short'})}: ${n}</title></rect>`).join('')}</svg>`;
+    $('#dashBody').innerHTML = `
+      <div class="band"><div><b>${d.length}</b><span>Total laporan</span></div><div class="${c('Baru')?'hot':''}"><b>${c('Baru')}</b><span>Belum dibaca</span></div><div><b>${c('Diproses')}</b><span>Sedang diproses</span></div><div class="${mendesak?'hot':''}"><b>${mendesak}</b><span>Prioritas tinggi aktif</span></div></div>
+      <div class="charts">
+        <div class="cbox"><h3>Berdasarkan jenis</h3>${catRows.length?catRows.map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join(''):'<p class="hint">Belum ada data.</p>'}</div>
+        <div class="cbox"><h3>Laporan masuk, 14 hari terakhir</h3>${spark}</div>
+      </div>
+      <div class="filters">
+        <input class="in" id="fq" type="search" placeholder="Cari kode, lokasi, isi laporan…" value="${esc(this.f.q)}" aria-label="Cari">
+        <select class="in" id="fs" aria-label="Status"><option value="">Semua status</option>${STAGES.map(s=>`<option ${this.f.status===s?'selected':''}>${s}</option>`).join('')}</select>
+        <select class="in" id="fk" aria-label="Jenis"><option value="">Semua jenis</option>${CATS.map(k=>`<option value="${k.k}" ${this.f.kat===k.k?'selected':''}>${k.l}</option>`).join('')}</select>
+        <select class="in" id="fp" aria-label="Prioritas"><option value="">Semua prioritas</option>${['Tinggi','Sedang','Rendah'].map(s=>`<option ${this.f.pri===s?'selected':''}>${s}</option>`).join('')}</select>
+        <button class="btn line sm" id="fr" type="button">Reset</button>
+      </div>
+      <div class="tbl" id="tbl"></div>`;
+    $('#fq').oninput = e => { this.f.q = e.target.value; this.rows(); };
+    $('#fs').onchange = e => { this.f.status = e.target.value; this.rows(); };
+    $('#fk').onchange = e => { this.f.kat = e.target.value; this.rows(); };
+    $('#fp').onchange = e => { this.f.pri = e.target.value; this.rows(); };
+    $('#fr').onclick = () => { this.f = {q:'',status:'',kat:'',pri:''}; this.paint(); };
+    this.rows();
+  },
+  rows(){
+    const list = this.filtered();
+    $('#tbl').innerHTML = list.length ? `<table><thead><tr><th>Kode</th><th>Jenis</th><th>Prioritas</th><th>Status</th><th class="h">Lokasi</th><th class="h">Masuk</th></tr></thead><tbody>${
+      list.map(x => `<tr class="rw ${x.status==='Baru'?'fresh':''}" tabindex="0" data-id="${esc(x.id)}">
+        <td class="idc">${esc(x.id)}${x.pesanBaru?'<span class="dot" title="Ada pesan baru"></span>':''}</td><td>${esc(x.kategoriLabel)}</td>
+        <td><span class="badge ${esc(x.prioritas)}">${esc(x.prioritas)}</span></td><td><span class="badge ${esc(x.status)}">${esc(x.status)}</span></td>
+        <td class="h">${esc(x.lokasi)}</td><td class="h">${esc(fmt(x.waktu))}</td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">Tidak ada laporan yang cocok dengan filter.</div>';
+    $$('#tbl tr.rw').forEach(r => { r.onclick = () => this.open(r.dataset.id); r.onkeydown = e => { if (e.key === 'Enter') this.open(r.dataset.id); }; });
+  },
+  async open(id){
+    const dr = $('#drawer'); dr.innerHTML = '<div class="empty">Memuat…</div>'; dr.classList.add('on'); $('#dbg').classList.add('on');
+    try { const r = await api('detail', { token:this.token, id }); this.detail(r.laporan, r.pesan); this.load(false, true); }
+    catch (e) { dr.innerHTML = `<button class="dx" onclick="closeDrawer()" aria-label="Tutup">×</button><div class="empty">${esc(e.message)}</div>`; }
+  },
+  detail(x, pesan){
+    const dr = $('#drawer');
+    dr.innerHTML = `
+      <button class="dx" id="dclose" aria-label="Tutup">×</button>
+      <h2>${esc(x.id)}</h2>
+      <div style="margin:6px 0 10px"><span class="badge ${esc(x.prioritas)}">Prioritas ${esc(x.prioritas)}</span> <span class="badge ${esc(x.status)}">${esc(x.status)}</span> <span class="badge">${esc(x.kategoriLabel)}</span></div>
+      ${x.tidakAman?'<div class="warnbox">Pelapor menyatakan TIDAK AMAN saat ini. Tindak lanjuti segera.</div>':''}
+      <dl class="kv">
+        <dt>Masuk</dt><dd>${esc(fmt(x.waktu))}</dd>
+        <dt>Pelapor</dt><dd>${x.anonim?'Anonim':esc([x.nama,x.kelas,x.kontak].filter(Boolean).join(' · ')||'—')} <small style="color:var(--muted)">(${esc(x.peran)})</small></dd>
+        <dt>Kejadian</dt><dd>${esc([x.kapan,x.tanggal].filter(Boolean).join(' · '))} · ${esc(x.berulang||'—')}</dd>
+        <dt>Tempat</dt><dd>${esc([x.lokasi,x.lokasiDetail].filter(Boolean).join(' · '))}</dd>
+        ${x.pelaku?`<dt>Terlapor</dt><dd>${esc(x.pelaku)}</dd>`:''}${x.korban?`<dt>Korban</dt><dd>${esc(x.korban)}</dd>`:''}
+      </dl>
+      <b>Kronologi</b><div class="story">${esc(x.kronologi)}</div>
+      ${x.bukti&&x.bukti.length||x.buktiPreview?`<b>Bukti foto</b><div class="evi">${(x.bukti&&x.bukti.length?x.bukti:[0]).map((f,i)=>`<button type="button" data-f="${esc(f)}">Buka foto ${i+1}</button>`).join('')}</div>`:''}
+      <h3 style="margin:22px 0 4px;font-size:1.1rem">Percakapan dengan pelapor</h3>
+      <div id="dthr">${threadHtml(pesan,'Petugas')}</div>
+      <div class="f"><textarea class="in" id="dmsg" style="min-height:76px" placeholder="Pesan ini akan terlihat oleh pelapor (misalnya meminta keterangan tambahan)…"></textarea>
+      <button class="btn teal sm" id="dsend" type="button" style="margin-top:8px">Kirim ke pelapor</button></div>
+      <h3 style="margin:22px 0 10px;font-size:1.1rem">Penanganan</h3>
+      <div class="row2"><div class="f"><label for="dst">Status</label><select class="in" id="dst">${STAGES.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="f"><label for="dpj">Penanggung jawab</label><input class="in" id="dpj" value="${esc(x.penanggungJawab)}"></div></div>
+      <div class="f"><label for="dcp">Catatan untuk pelapor <span class="opt">(terlihat oleh pelapor)</span></label><textarea class="in" id="dcp" style="min-height:80px">${esc(x.catatanPublik)}</textarea></div>
+      <div class="f"><label for="dci">Catatan internal <span class="opt">(hanya petugas)</span></label><textarea class="in" id="dci" style="min-height:80px">${esc(x.catatanInternal)}</textarea></div>
+      <button class="btn dark" id="dsave" type="button" style="width:100%">Simpan perubahan</button>`;
+    $('#dclose').onclick = closeDrawer;
+    $$('.evi button', dr).forEach(b => b.onclick = async () => {
+      b.textContent = 'Memuat…';
+      try { const r = await api('evidence', { token:this.token, id:x.id, fileId:b.dataset.f }); if (!r.data) throw new Error('Foto tidak tersedia pada mode demo.'); b.innerHTML = `<img src="${r.data}" alt="Bukti">`; b.onclick = () => { $('#lb img').src = r.data; $('#lb').classList.add('on'); }; }
+      catch (e) { b.textContent = 'Gagal'; toast(e.message); }
+    });
+    $('#dsend').onclick = async () => {
+      const t = $('#dmsg').value.trim(); if (t.length < 2) return toast('Tulis pesannya dulu.');
+      try { const r = await api('message', { token:this.token, id:x.id, pesan:t }); $('#dthr').innerHTML = threadHtml(r.pesan,'Petugas'); $('#dmsg').value = ''; toast('Pesan terkirim'); } catch (e) { toast(e.message); }
+    };
+    $('#dsave').onclick = async () => {
+      const b = $('#dsave'); b.disabled = true; b.textContent = 'Menyimpan…';
+      try { await api('update', { token:this.token, id:x.id, status:$('#dst').value, catatanPublik:$('#dcp').value, catatanInternal:$('#dci').value, penanggungJawab:$('#dpj').value }); toast('Tersimpan'); await this.load(false, true); closeDrawer(); }
+      catch (e) { toast(e.message); }
+      b.disabled = false; b.textContent = 'Simpan perubahan';
+    };
+  },
+  csv(){
+    const rows = this.filtered(); if (!rows.length) return toast('Tidak ada data untuk diunduh.');
+    const cols = [['id','Kode'],['waktu','Waktu lapor'],['kategoriLabel','Jenis'],['prioritas','Prioritas'],['status','Status'],['lokasi','Lokasi'],['kapan','Kapan'],['tanggal','Tanggal'],['berulang','Berulang'],['penanggungJawab','Penanggung jawab'],['catatanPublik','Catatan pelapor'],['catatanInternal','Catatan internal'],['kronologi','Kronologi']];
+    const cell = v => { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
+    const out = '\ufeff' + [cols.map(c=>cell(c[1])).join(',')].concat(rows.map(r => cols.map(c=>cell(r[c[0]])).join(','))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], {type:'text/csv;charset=utf-8'})); a.download = 'laporan-suar-nala-' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+};
+
+/* ===================== MULAI ===================== */
+Wiz.reset();
+route();
+</script>
+</body>
+</html>
