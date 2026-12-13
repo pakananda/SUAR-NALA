@@ -48,9 +48,63 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 .nav a:hover{background:var(--teal-l)}
 .nav a.on{background:var(--ink);color:#fff}
 .nav a.staff{color:var(--muted)}
-.quick{position:fixed;right:14px;top:12px;z-index:80;display:flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:700;font-size:.86rem;box-shadow:0 4px 14px rgba(217,75,58,.45)}
+.snav,.who,.sbnav{display:none}
+.snav{gap:4px;margin-left:24px}
+.snav button{border:0;background:transparent;padding:8px 14px;border-radius:99px;color:#cfe0ee;font-weight:600;font-size:.94rem;display:inline-flex;align-items:center;gap:6px}
+.snav button:hover{background:rgba(255,255,255,.1)}
+.snav button.on{background:rgba(255,255,255,.18);color:#fff}
+.who{margin-left:auto;align-items:center;gap:12px;color:#cfe0ee;font-weight:600;font-size:.92rem}
+.who .btn{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.who .btn:hover{background:rgba(255,255,255,.12)}
+.cnt{display:inline-block;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--coral);color:#fff;font-size:.72rem;font-weight:700;text-align:center;line-height:1.5}
+.cnt[hidden]{display:none}
+body.staff .top{background:#0A2540;border-color:#0A2540}
+body.staff .brand{color:#fff}
+body.staff .brand small{color:#9fb6cc}
+body.staff .nav,body.staff .quick,body.staff .bnav{display:none}
+body.staff .snav{display:flex}
+body.staff .who{display:flex}
+body.staff{background:#E7F0EF}
+@media(max-width:860px){
+  body.staff .snav{display:none}
+  body.staff .who span{display:none}
+  body.staff .sbnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+  .sbnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;background:transparent;border-radius:12px;color:var(--muted);font-size:.72rem;font-weight:600;position:relative}
+  .sbnav button.on{color:var(--teal-d);background:var(--teal-l)}
+  .sbnav .cnt{position:absolute;top:0;right:22%}
+}
+/* percakapan langsung */
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9bb0c2;margin-right:8px;vertical-align:middle}
+.live.ok{background:var(--ok);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(30,158,106,.55)}70%,100%{box-shadow:0 0 0 8px rgba(30,158,106,0)}}
+@media(prefers-reduced-motion:reduce){.live.ok{animation:none}}
+.chat{display:grid;grid-template-columns:340px 1fr;background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;height:min(680px,calc(100vh - 230px));min-height:460px}
+.clist{border-right:1px solid var(--line);overflow:auto}
+.clist .empty{padding:30px 18px}
+.ci{position:relative;display:grid;gap:3px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:14px 36px 14px 16px}
+.ci:hover{background:#F6FBFA}.ci.on{background:var(--teal-l)}
+.ci-top{display:flex;justify-content:space-between;gap:8px}.ci-top small{color:var(--muted)}
+.ci-mid{font-size:.84rem;color:var(--ink2)}
+.ci-last{font-size:.88rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ud{position:absolute;right:14px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--coral)}
+.cpane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chead>div{flex:1;min-width:0}.chead small{display:block;color:var(--muted)}
+.cback{display:none;border:0;background:var(--foam);border-radius:50%;width:36px;height:36px;font-size:1.1rem;flex:none}
+.msgs{flex:1;overflow:auto;padding:12px 16px;background:#F8FCFB}
+.msgs .thread{margin:0}
+.composer{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea.in{resize:none;min-height:0;height:60px}
+.cph{display:grid;place-items:center;height:100%;color:var(--muted);text-align:center;padding:30px}
+@media(max-width:800px){
+  .chat{grid-template-columns:1fr;height:calc(100vh - 250px);min-height:420px}
+  .cpane{display:none}.chat.open .cpane{display:flex}.chat.open .clist{display:none}
+  .cback{display:grid;place-items:center}
+}
+.quick{display:flex;align-items:center;gap:6px;flex:none;margin-left:8px;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:700;font-size:.86rem;box-shadow:0 4px 14px rgba(217,75,58,.35)}
 .quick:hover{background:#bf3b2b}
-@media(max-width:860px){.nav{display:none}.top .wrap{padding-right:130px}}
+@media(max-width:860px){.nav{display:none}.quick{margin-left:auto}}
+@media(max-width:400px){.quick .qt{display:none}.quick{padding:10px}}
 
 /* ---------- Bottom nav (mobile) ---------- */
 .bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
@@ -294,12 +348,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <a href="#kenali" data-r="kenali">Kenali &amp; bantuan</a>
       <a href="#petugas" data-r="petugas" class="staff">Petugas</a>
     </nav>
+    <nav class="snav" aria-label="Menu petugas">
+      <button type="button" data-tab="laporan">Laporan</button>
+      <button type="button" data-tab="percakapan">Percakapan <span class="cnt" hidden>0</span></button>
+    </nav>
+    <div class="who"><span id="whoName"></span><button class="btn sm" id="hdrOut" type="button">Keluar</button></div>
+    <button class="quick" id="quickExit" title="Tekan Esc dua kali" aria-label="Keluar cepat dari halaman ini">
+      <svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="qt">Keluar cepat</span>
+    </button>
   </div>
 </header>
 
-<button class="quick" id="quickExit" title="Tekan Esc dua kali" aria-label="Keluar cepat dari halaman ini">
-  <svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg> Keluar cepat
-</button>
 
 <main>
 <!-- ===================== BERANDA ===================== -->
@@ -311,7 +370,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <p class="lead">Ruang aman untuk melaporkan perundungan, pelecehan, kekerasan, narkoba, dan pelanggaran lain di sekolah dan asrama SMAN Taruna Nala Jawa Timur. Kamu tidak perlu menyebut nama.</p>
         <div class="btns">
           <a class="btn lamp" href="#lapor"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Mulai melapor</a>
-          <a class="btn ghost" href="#cek">Cek laporanku</a>
+          <a class="btn ghost" href="#cek">Cek laporan saya</a>
         </div>
         <div class="promises">
           <span><svg class="i" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20C5 20 1 12 1 12a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg> Boleh tanpa nama</span>
@@ -386,7 +445,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <section class="view" id="v-cek">
   <div class="wrap pad">
     <div class="page-head">
-      <h1>Cek laporanku</h1>
+      <h1>Cek laporan saya</h1>
       <p>Masukkan kode laporan yang kamu terima saat melapor (contoh: SUAR-7K3M9Q).</p>
     </div>
     <div class="panel">
@@ -433,6 +492,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <a href="#petugas" data-r="petugas"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Petugas</a>
 </nav>
 
+<nav class="sbnav" aria-label="Menu petugas bawah">
+  <button type="button" data-tab="laporan"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Laporan</button>
+  <button type="button" data-tab="percakapan"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>Percakapan<span class="cnt" hidden>0</span></button>
+  <button type="button" id="sbOut"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>
+</nav>
+
 <div class="drawer-bg" id="dbg"></div>
 <aside class="drawer" id="drawer" aria-label="Detail laporan"></aside>
 <div class="lb" id="lb"><img alt="Bukti"></div>
@@ -443,7 +508,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
    KONFIGURASI — ubah bagian ini saja
    ===================================================================== */
 const CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbzkEt8Q_TI9RRaksBjS2gq4vgEIQ8LtCcwyYmExOfFb39WuQlyuMZRz9RvEzBkm23lL/exec',   // ← tempel URL Web App Apps Script (…/exec). Kosong = MODE DEMO
+  API_URL: '',   // ← tempel URL Web App Apps Script (…/exec). Kosong = MODE DEMO
   SCHOOL: 'SMAN Taruna Nala Jawa Timur',
   LOGO: 'https://lh3.googleusercontent.com/d/1erlU3Wwr8NuIusv6FXvG3qahEv7D1eQL', // logo sekolah/aplikasi
   PHONE_JAGA: '',   // nomor guru jaga/pembina asrama, mis. '0812xxxxxxx' (opsional)
@@ -515,7 +580,7 @@ const CATS = [
    def:'Hal lain yang membahayakan atau membuatmu tidak nyaman.',tanda:['Perasaan tidak aman yang sulit dijelaskan'],aksi:['Ceritakan seapa adanya']}
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
-const LOKASI = ['Asrama / kamar','Kelas','Kantin','Lapangan','Kamar mandi','Perjalanan / di luar sekolah','Dunia maya / media sosial','Tempat lain'];
+const LOKASI = ['Asrama / kamar','Kelas','Kantin','Lapangan / gelanggang','Kamar mandi','Perjalanan / di luar sekolah','Dunia maya / media sosial','Tempat lain'];
 const KAPAN = ['Hari ini','Kemarin','Minggu ini','Bulan ini','Lebih lama','Terjadi terus-menerus'];
 const PERAN = ['Saya korbannya','Saya melihat langsung','Saya mendengar dari teman','Saya mendampingi korban'];
 
@@ -550,8 +615,8 @@ function demoSeed(){
     mk('SUAR-DEMO01','perundungan','Baru','Sedang','Asrama / kamar','Sejak dua minggu lalu beberapa senior memaksa saya membersihkan kamar mereka dan mengejek saya setiap malam.',0.2,{pesanBaru:true}),
     mk('SUAR-DEMO02','merokok','Diproses','Rendah','Kamar mandi','Sering tercium asap rokok di kamar mandi lantai 2 setelah jam belajar malam.',3,{catatanPublik:'Laporan diterima. Pembina asrama melakukan patroli dan pembinaan.',penanggungJawab:'Pembina Asrama'}),
     mk('SUAR-DEMO03','pelecehan','Selesai','Tinggi','Dunia maya / media sosial','Ada akun yang mengirim komentar tidak pantas ke teman perempuan saya.',9,{catatanPublik:'Sudah ditangani oleh BK bersama orang tua. Terima kasih sudah melapor.',peran:'Saya melihat langsung'}),
-    mk('SUAR-DEMO04','kekerasan_fisik','Dibaca','Tinggi','Lapangan','Teman saya dipukul perutnya saat latihan karena dianggap lambat.',1,{peran:'Saya melihat langsung',tidakAman:true})
-  ], m:[{id:'SUAR-DEMO02',dari:'Petugas',nama:'Pembina Asrama',pesan:'Terima kasih. Apakah masih terjadi malam ini?',waktu:d(2)}] };
+    mk('SUAR-DEMO04','kekerasan_fisik','Dibaca','Tinggi','Lapangan / gelanggang','Teman saya dipukul perutnya saat latihan karena dianggap lambat.',1,{peran:'Saya melihat langsung',tidakAman:true})
+  ], m:[{id:'SUAR-DEMO01',dari:'Pelapor',nama:'',pesan:'Tadi malam terjadi lagi. Mereka mengancam kalau saya melapor.',waktu:d(0.02)},{id:'SUAR-DEMO02',dari:'Petugas',nama:'Pembina Asrama',pesan:'Terima kasih. Apakah masih terjadi malam ini?',waktu:d(2)}] };
 }
 function demoApi(action, p){
   return new Promise((res, rej) => setTimeout(() => {
@@ -571,6 +636,11 @@ function demoApi(action, p){
     if (action === 'logout') return ok({});
     if (p.token !== 'demo') return fail('SESI_HABIS');
     if (action === 'list') return ok({ laporan:db.r });
+    if (action === 'inbox') {
+      const ids = [...new Set(db.m.map(x => x.id))];
+      return ok({ items: ids.map(id => { const r = find(id), t = thread(id), l = t[t.length-1]; return { id, kategoriLabel:r.kategoriLabel, prioritas:r.prioritas, status:r.status, pesanBaru:!!r.pesanBaru, jumlah:t.length, last:{ waktu:l.waktu, dari:l.dari, pesan:String(l.pesan).slice(0,120) } }; }).sort((a,b) => new Date(b.last.waktu) - new Date(a.last.waktu)) });
+    }
+    if (action === 'thread') { const r = find(p.id); if (r.pesanBaru) { r.pesanBaru = false; DB.save(db); } return ok({ status:r.status, pesan:thread(r.id) }); }
     if (action === 'detail') { const r = find(p.id); if (r.status==='Baru') r.status='Dibaca'; r.pesanBaru=false; DB.save(db); return ok({ laporan:r, pesan:thread(r.id) }); }
     if (action === 'update') { const r = find(p.id); Object.assign(r,{status:p.status,catatanPublik:p.catatanPublik,catatanInternal:p.catatanInternal,penanggungJawab:p.penanggungJawab,diperbarui:new Date().toISOString()}); DB.save(db); return ok({ laporan:r }); }
     if (action === 'message') { const r = find(p.id); db.m.push({id:r.id,dari:'Petugas',nama:'Petugas',pesan:p.pesan,waktu:new Date().toISOString()}); DB.save(db); return ok({ pesan:thread(r.id) }); }
@@ -588,8 +658,9 @@ function route(){
   $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === h));
   window.scrollTo({ top:0 });
   if (h === 'lapor' && !Wiz.started) Wiz.render();
+  if (h !== 'cek') clearInterval(statusTimer);
   if (h === 'petugas') Staff.enter();
-  else Staff.stopPoll();
+  else { Staff.stopPoll(); Staff.syncMode(); }
   closeDrawer();
 }
 window.addEventListener('hashchange', route);
@@ -651,7 +722,7 @@ const Wiz = {
       <div class="cats" role="radiogroup" aria-label="Jenis kejadian">${CATS.map(c=>`<button type="button" class="cat ${S.kategori===c.k?'sel':''}" role="radio" aria-checked="${S.kategori===c.k}" data-kat="${c.k}">${ic(c.i)}<b>${c.l}</b><small>${c.d}</small></button>`).join('')}</div>
       <div class="support ${S.kategori?'on':''}" id="support">${ic('heart')}<span id="supportTxt">${S.kategori?esc(CAT[S.kategori].s):''}</span></div>
       <div class="f" style="margin-top:22px"><div class="lab">Apakah kamu merasa tidak aman saat ini?</div>
-        <div class="pills"><button type="button" class="pill ${S.tidakAman===true?'sel':''}" data-aman="1">Ya, Saya merasa tidak aman</button><button type="button" class="pill ${S.tidakAman===false?'sel':''}" data-aman="0">Tidak, sekarang aman</button></div>
+        <div class="pills"><button type="button" class="pill ${S.tidakAman===true?'sel':''}" data-aman="1">Ya, saya merasa tidak aman</button><button type="button" class="pill ${S.tidakAman===false?'sel':''}" data-aman="0">Tidak, sekarang aman</button></div>
         <div class="danger ${S.tidakAman?'on':''}" id="danger"><b>Keselamatanmu yang pertama.</b> Pergi ke tempat ramai atau ruang guru, dan minta tolong orang dewasa terdekat. ${CONFIG.PHONE_JAGA?`Guru jaga: <a href="tel:${esc(CONFIG.PHONE_JAGA)}">${esc(CONFIG.PHONE_JAGA)}</a>. `:''}Darurat: <a href="tel:110">110</a>. Laporanmu akan ditandai prioritas tinggi.</div></div>`;
     if (this.step === 2) body = `
       <div class="q">Ceritakan kejadiannya</div>
@@ -686,7 +757,7 @@ const Wiz = {
         ${S.korban?`<div><dt>Korban</dt><dd>${esc(S.korban)}</dd></div>`:''}
         <div><dt>Foto</dt><dd>${S.foto.length?S.foto.length+' berkas':'Tidak ada'}</dd></div>
       </dl>
-      <label class="check"><input type="checkbox" id="setuju" ${S.setuju?'checked':''}><span>Saya menulis ini sesuai yang kualami atau kuketahui, dan setuju laporan ini dibaca petugas sekolah yang berwenang.</span></label>`;
+      <label class="check"><input type="checkbox" id="setuju" ${S.setuju?'checked':''}><span>Saya menulis ini sesuai yang saya alami atau saya ketahui, dan setuju laporan ini dibaca petugas sekolah yang berwenang.</span></label>`;
 
     root.innerHTML = bar + body + `<div class="err" id="werr" role="alert"></div>
       <div class="nav-btns">${this.step>0?'<button class="btn line" id="bk" type="button">Kembali</button>':'<span></span>'}
@@ -754,7 +825,7 @@ const Wiz = {
       <p class="hint" style="margin:0">Terima kasih sudah berani bicara. Petugas yang berwenang sudah diberi tahu.</p>
       <div class="code"><span id="theCode">${esc(id)}</span><button type="button" id="cp">Salin</button></div>
       <div class="note"><b>Simpan kode ini.</b> Tanpa kode, kamu tidak bisa melihat balasan petugas, dan kami juga tidak bisa mencarinya karena kamu anonim. Catat di tempat yang aman, bukan di tempat yang mudah dibaca orang lain.</div>
-      <div class="btns" style="justify-content:center;margin-top:22px"><a class="btn dark" href="#cek">Cek laporanku</a><a class="btn line" href="#beranda">Ke beranda</a></div>
+      <div class="btns" style="justify-content:center;margin-top:22px"><a class="btn dark" href="#cek">Cek laporan saya</a><a class="btn line" href="#beranda">Ke beranda</a></div>
     </div>`;
     $('#cp').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject()).then(() => toast('Kode disalin'), () => toast('Salin manual: ' + id)); };
     this.reset(); this.started = true; this.S = this.init();
@@ -782,7 +853,7 @@ function compress(file){
 /* ===================== CEK STATUS ===================== */
 const STAGES = ['Baru','Dibaca','Diproses','Selesai'];
 const STAGE_TXT = { Baru:'Laporan diterima dan menunggu dibaca.', Dibaca:'Petugas sudah membaca laporanmu.', Diproses:'Laporanmu sedang ditangani.', Selesai:'Penanganan sudah selesai.' };
-let currentCode = '';
+let currentCode = '', statusTimer = null;
 $('#lookupForm').addEventListener('submit', async e => {
   e.preventDefault();
   const code = $('#kodeIn').value.trim().toUpperCase();
@@ -801,6 +872,17 @@ function threadHtml(list, me){
     return `<div class="msg ${mine?'p':'o'}">${esc(m.pesan)}<small>${who} · ${esc(fmt(m.waktu))}</small></div>`;
   }).join('') + '</div>';
 }
+function sigOf(r){ return [r.laporan.status, r.laporan.catatanPublik, r.pesan.length].join('|'); }
+function startStatusPoll(r){
+  clearInterval(statusTimer); const sig = sigOf(r);
+  statusTimer = setInterval(async () => {
+    if (document.hidden || location.hash !== '#cek' || !currentCode) return;
+    try {
+      const n = await api('status', { id: currentCode });
+      if (sigOf(n) !== sig) { const t = $('#replyTxt'), v = t ? t.value : ''; renderStatus(n); if ($('#replyTxt')) $('#replyTxt').value = v; toast('Ada pembaruan dari petugas'); }
+    } catch (e) {}
+  }, 8000);
+}
 function renderStatus(r){
   const L = r.laporan, idx = STAGES.indexOf(L.status);
   $('#lookupOut').innerHTML = `
@@ -813,7 +895,9 @@ function renderStatus(r){
     <div id="thr">${threadHtml(r.pesan, 'Pelapor')}</div>
     <form id="replyForm"><div class="f"><label class="sr" for="replyTxt">Tulis pesan</label>
       <textarea class="in" id="replyTxt" style="min-height:90px" placeholder="Tambahkan keterangan, jawab pertanyaan petugas, atau ceritakan perkembangan baru…"></textarea></div>
-      <button class="btn teal" type="submit">Kirim pesan</button></form>`;
+      <button class="btn teal" type="submit">Kirim pesan</button></form>
+    <p class="hint" style="margin-top:12px">Halaman ini memeriksa balasan petugas secara otomatis selama tetap terbuka.</p>`;
+  startStatusPoll(r);
   $('#replyForm').onsubmit = async e => {
     e.preventDefault();
     const t = $('#replyTxt').value.trim(); if (t.length < 2) return toast('Tulis pesannya dulu.');
@@ -837,14 +921,30 @@ function closeDrawer(){ $('#drawer').classList.remove('on'); $('#dbg').classList
 $('#dbg').onclick = closeDrawer;
 $('#lb').onclick = () => $('#lb').classList.remove('on');
 
+function timeAgo(iso){
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (isNaN(m)) return '';
+  if (m < 1) return 'baru saja';
+  if (m < 60) return m + ' mnt';
+  if (m < 1440) return Math.round(m / 60) + ' jam';
+  return fmtD(iso);
+}
 const Staff = {
-  token:null, user:null, data:[], f:{q:'',status:'',kat:'',pri:''}, timer:null, known:new Set(),
+  token:null, user:null, data:[], inbox:[], loaded:false, f:{q:'',status:'',kat:'',pri:''},
+  timer:null, tickN:0, known:new Set(), tab:'laporan', activeId:null, busy:{}, sig:'',
   ss(){ try { return sessionStorage } catch(e){ return { getItem(){return null}, setItem(){}, removeItem(){} } } },
+  syncMode(){
+    const on = location.hash === '#petugas' && !!this.token;
+    document.body.classList.toggle('staff', on);
+    const w = $('#whoName'); if (w) w.textContent = this.user ? this.user.nama : '';
+  },
   enter(){
     if (!this.token) { const t = this.ss().getItem('nala_tok'), u = this.ss().getItem('nala_usr'); if (t && u) { this.token = t; try { this.user = JSON.parse(u) } catch(e){} } }
     this.token ? this.dash() : this.loginView();
+    this.syncMode();
   },
   loginView(){
+    this.stopPoll();
     $('#staffRoot').innerHTML = `<div class="login">
       ${CONFIG.LOGO?`<img class="logo-lg" src="${esc(CONFIG.LOGO)}" alt="Logo ${esc(CONFIG.SCHOOL)}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="lock">${ic('lock').replace('class="i"','class="i" style="width:28px;height:28px"')}</div>
       <h1>Masuk petugas</h1><p class="hint">Khusus guru BK, kesiswaan, pembina asrama, dan pimpinan sekolah.</p>
@@ -867,22 +967,57 @@ const Staff = {
   async logout(silent){
     this.stopPoll();
     if (this.token && !silent) { try { await api('logout', { token:this.token }); } catch(e){} }
-    this.token = null; this.user = null; this.data = []; this.known = new Set();
+    this.token = null; this.user = null; this.data = []; this.inbox = []; this.loaded = false; this.activeId = null; this.known = new Set();
     this.ss().removeItem('nala_tok'); this.ss().removeItem('nala_usr');
     closeDrawer(); document.title = 'SUAR NALA — Suara Aman Untuk Rekan · SMAN Taruna Nala Jawa Timur';
+    this.syncMode();
     if (location.hash === '#petugas') this.loginView();
   },
   stopPoll(){ clearInterval(this.timer); this.timer = null; },
+  startPoll(){ this.stopPoll(); this.tickN = 0; this.timer = setInterval(() => this.tick(), 4000); },
+  tick(force){
+    if (!this.token || document.hidden || location.hash !== '#petugas') return;
+    this.tickN++;
+    if (this.tab === 'percakapan' && this.activeId) this.refreshThread();
+    if (force || this.tickN % 3 === 0) this.refreshInbox();
+    if (this.tickN % 15 === 0) this.load(false, true);
+  },
+
+  /* ---------- kerangka ---------- */
   async dash(){
-    $('#staffRoot').innerHTML = `
+    this.syncMode();
+    this.tab = 'laporan'; this.activeId = null; this.loaded = false;
+    $('#staffRoot').innerHTML = '<div id="staffView"></div>';
+    this.renderTab();
+    await Promise.all([this.load(false), this.refreshInbox(true)]);
+    this.startPoll();
+  },
+  setTab(t){ if (!this.token) return; this.tab = t; this.renderTab(); },
+  renderTab(){
+    $$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === this.tab));
+    if (this.tab === 'laporan') this.viewLaporan(); else this.viewChat();
+  },
+  updateBadges(){
+    const unread = this.inbox.filter(x => x.pesanBaru && !(this.tab === 'percakapan' && x.id === this.activeId)).length;
+    $$('.cnt').forEach(el => { el.textContent = unread; el.hidden = !unread; });
+    const baru = this.data.filter(x => x.status === 'Baru').length;
+    document.title = (baru + unread ? `(${baru + unread}) ` : '') + 'Pemantauan — SUAR NALA';
+  },
+  live(ok){
+    const d = $('#liveDot'), t = $('#liveTxt'); if (!d || !t) return;
+    d.className = 'live' + (ok ? ' ok' : '');
+    t.textContent = ok ? 'Langsung · diperbarui ' + new Date().toLocaleTimeString('id-ID') : 'Koneksi terputus, mencoba lagi…';
+  },
+
+  /* ---------- tab LAPORAN ---------- */
+  viewLaporan(){
+    $('#staffView').innerHTML = `
       <div class="dash-head"><div><h1>Pemantauan laporan</h1><p>${esc(this.user?this.user.nama:'')} · ${esc(this.user?this.user.peran:'')}</p></div>
-        <div class="btns"><button class="btn line sm" id="rf" type="button">Segarkan</button><button class="btn line sm" id="csv" type="button">Unduh CSV</button><button class="btn dark sm" id="lo" type="button">Keluar</button></div></div>
+        <div class="btns"><button class="btn line sm" id="rf" type="button">Segarkan</button><button class="btn line sm" id="csv" type="button">Unduh CSV</button></div></div>
       <div id="dashBody"><div class="empty">Memuat laporan…</div></div>`;
-    $('#lo').onclick = () => this.logout();
     $('#rf').onclick = () => this.load(true);
     $('#csv').onclick = () => this.csv();
-    await this.load(false);
-    this.stopPoll(); this.timer = setInterval(() => this.load(true, true), 60000);
+    if (this.loaded) this.paint();
   },
   async load(manual, quiet){
     try {
@@ -890,8 +1025,9 @@ const Staff = {
       const fresh = r.laporan.filter(x => !this.known.has(x.id));
       if (this.known.size && fresh.length && quiet) toast(fresh.length + ' laporan baru masuk');
       r.laporan.forEach(x => this.known.add(x.id));
-      this.data = r.laporan;
-      this.paint();
+      this.data = r.laporan; this.loaded = true;
+      if (this.tab === 'laporan') this.paint();
+      this.updateBadges();
       if (manual && !quiet) toast('Data diperbarui');
     } catch (e) { if ($('#dashBody')) $('#dashBody').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   },
@@ -902,11 +1038,9 @@ const Staff = {
       .sort((a,b) => (b.status==='Baru')-(a.status==='Baru') || new Date(b.waktu)-new Date(a.waktu));
   },
   paint(){
+    if (!$('#dashBody')) return;
     const d = this.data, c = s => d.filter(x => x.status === s).length;
     const mendesak = d.filter(x => x.prioritas === 'Tinggi' && x.status !== 'Selesai').length;
-    const newN = c('Baru') + d.filter(x => x.pesanBaru).length;
-    document.title = (newN ? `(${newN}) ` : '') + 'Pemantauan — SUAR NALA';
-    // chart kategori & 14 hari
     const byCat = {}; d.forEach(x => byCat[x.kategoriLabel] = (byCat[x.kategoriLabel]||0) + 1);
     const catRows = Object.entries(byCat).sort((a,b)=>b[1]-a[1]); const mx = Math.max(1, ...catRows.map(r=>r[1]));
     const days = [...Array(14)].map((_,i) => { const t = new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()-(13-i)); return t; });
@@ -944,6 +1078,99 @@ const Staff = {
       : '<div class="empty">Tidak ada laporan yang cocok dengan filter.</div>';
     $$('#tbl tr.rw').forEach(r => { r.onclick = () => this.open(r.dataset.id); r.onkeydown = e => { if (e.key === 'Enter') this.open(r.dataset.id); }; });
   },
+
+  /* ---------- tab PERCAKAPAN (langsung) ---------- */
+  viewChat(){
+    $('#staffView').innerHTML = `
+      <div class="dash-head"><div><h1>Percakapan</h1><p><i class="live" id="liveDot"></i><span id="liveTxt">Menyambung…</span></p></div>
+        <div class="btns"><button class="btn line sm" id="chatRf" type="button">Segarkan</button></div></div>
+      <div class="chat ${this.activeId?'open':''}" id="chat">
+        <aside class="clist" id="clist" aria-label="Daftar percakapan"></aside>
+        <section class="cpane" id="cpane" aria-live="polite"></section>
+      </div>`;
+    $('#chatRf').onclick = () => { this.refreshInbox(); if (this.activeId) this.refreshThread(); };
+    this.paintList();
+    if (this.activeId) this.openThread(this.activeId); else this.placeholder();
+    this.refreshInbox();
+  },
+  placeholder(){ const p = $('#cpane'); if (p) p.innerHTML = '<div class="cph"><div>' + ic('chat').replace('class="i"','class="i" style="width:40px;height:40px;color:var(--teal)"') + '<p style="margin-top:10px">Pilih percakapan di sebelah kiri.<br>Pesan baru dari pelapor muncul otomatis.</p></div></div>'; },
+  async refreshInbox(first){
+    if (this.busy.inbox) return; this.busy.inbox = true;
+    try {
+      const r = await api('inbox', { token:this.token });
+      const before = new Set(this.inbox.filter(x => x.pesanBaru).map(x => x.id));
+      this.inbox = r.items;
+      const fresh = r.items.filter(x => x.pesanBaru && !before.has(x.id) && !(this.tab === 'percakapan' && x.id === this.activeId));
+      if (!first && fresh.length) toast('Pesan baru dari pelapor · ' + fresh[0].id);
+      this.updateBadges();
+      if (this.tab === 'percakapan') { this.paintList(); this.live(true); }
+    } catch (e) { if (this.tab === 'percakapan') this.live(false); }
+    this.busy.inbox = false;
+  },
+  paintList(){
+    const el = $('#clist'); if (!el) return;
+    if (!this.inbox.length) { el.innerHTML = '<div class="empty">Belum ada percakapan. Percakapan muncul saat pelapor atau petugas mengirim pesan pada suatu laporan.</div>'; return; }
+    el.innerHTML = this.inbox.map(x => `<button type="button" class="ci ${x.id===this.activeId?'on':''}" data-id="${esc(x.id)}">
+      <span class="ci-top"><b>${esc(x.id)}</b><small>${esc(timeAgo(x.last.waktu))}</small></span>
+      <span class="ci-mid">${esc(x.kategoriLabel)} · <span class="badge ${esc(x.prioritas)}">${esc(x.prioritas)}</span></span>
+      <span class="ci-last">${x.last.dari==='Pelapor'?'Pelapor: ':'Anda: '}${esc(x.last.pesan)}</span>
+      ${x.pesanBaru&&x.id!==this.activeId?'<i class="ud" aria-label="Belum dibaca"></i>':''}</button>`).join('');
+    $$('.ci', el).forEach(b => b.onclick = () => this.openThread(b.dataset.id));
+  },
+  async openThread(id){
+    this.activeId = id; this.sig = '';
+    const ch = $('#chat'); if (ch) ch.classList.add('open');
+    this.paintList();
+    const pane = $('#cpane'); pane.innerHTML = '<div class="cph">Memuat…</div>';
+    try {
+      const r = await api('thread', { token:this.token, id });
+      if (this.activeId !== id) return;
+      const it = this.inbox.find(x => x.id === id) || {};
+      pane.innerHTML = `
+        <header class="chead"><button class="cback" id="cback" type="button" aria-label="Kembali ke daftar">←</button>
+          <div><b>${esc(id)}</b><small>${esc(it.kategoriLabel||'')}</small></div>
+          <span class="badge ${esc(r.status)}">${esc(r.status)}</span>
+          <button class="btn line sm" id="cdet" type="button">Detail laporan</button></header>
+        <div class="msgs" id="msgs" tabindex="0"></div>
+        <div class="composer"><label class="sr" for="cmsg">Balasan untuk pelapor</label>
+          <textarea class="in" id="cmsg" rows="2" placeholder="Tulis balasan untuk pelapor. Enter = kirim, Shift+Enter = baris baru."></textarea>
+          <button class="btn teal" id="csend" type="button">Kirim</button></div>`;
+      this.renderMsgs(r.pesan, true);
+      $('#cback').onclick = () => { this.activeId = null; $('#chat').classList.remove('open'); this.placeholder(); this.paintList(); this.updateBadges(); };
+      $('#cdet').onclick = () => this.open(id);
+      $('#csend').onclick = () => this.sendChat();
+      $('#cmsg').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.sendChat(); } });
+      this.updateBadges(); this.refreshInbox();
+    } catch (e) { pane.innerHTML = `<div class="cph">${esc(e.message)}</div>`; }
+  },
+  renderMsgs(list, force){
+    const box = $('#msgs'); if (!box) return;
+    const sig = list.length + '|' + (list.length ? list[list.length-1].waktu : '');
+    if (!force && sig === this.sig) return;
+    const near = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+    box.innerHTML = threadHtml(list, 'Petugas');
+    if (force || near) box.scrollTop = box.scrollHeight;
+    this.sig = sig;
+  },
+  async refreshThread(){
+    const id = this.activeId; if (!id || this.busy.thread) return; this.busy.thread = true;
+    try {
+      const r = await api('thread', { token:this.token, id });
+      if (this.activeId === id) this.renderMsgs(r.pesan, false);
+      this.live(true);
+    } catch (e) { this.live(false); }
+    this.busy.thread = false;
+  },
+  async sendChat(){
+    const id = this.activeId, ta = $('#cmsg'), b = $('#csend'); if (!id || !ta) return;
+    const t = ta.value.trim(); if (t.length < 2) return;
+    b.disabled = true;
+    try { const r = await api('message', { token:this.token, id, pesan:t }); ta.value = ''; this.renderMsgs(r.pesan, true); this.refreshInbox(); }
+    catch (e) { toast(e.message); }
+    b.disabled = false; ta.focus();
+  },
+
+  /* ---------- detail laporan (panel samping) ---------- */
   async open(id){
     const dr = $('#drawer'); dr.innerHTML = '<div class="empty">Memuat…</div>'; dr.classList.add('on'); $('#dbg').classList.add('on');
     try { const r = await api('detail', { token:this.token, id }); this.detail(r.laporan, r.pesan); this.load(false, true); }
@@ -968,7 +1195,7 @@ const Staff = {
       <h3 style="margin:22px 0 4px;font-size:1.1rem">Percakapan dengan pelapor</h3>
       <div id="dthr">${threadHtml(pesan,'Petugas')}</div>
       <div class="f"><textarea class="in" id="dmsg" style="min-height:76px" placeholder="Pesan ini akan terlihat oleh pelapor (misalnya meminta keterangan tambahan)…"></textarea>
-      <button class="btn teal sm" id="dsend" type="button" style="margin-top:8px">Kirim ke pelapor</button></div>
+      <div class="btns" style="margin-top:8px"><button class="btn teal sm" id="dsend" type="button">Kirim ke pelapor</button><button class="btn line sm" id="dlive" type="button">Pantau langsung</button></div></div>
       <h3 style="margin:22px 0 10px;font-size:1.1rem">Penanganan</h3>
       <div class="row2"><div class="f"><label for="dst">Status</label><select class="in" id="dst">${STAGES.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
       <div class="f"><label for="dpj">Penanggung jawab</label><input class="in" id="dpj" value="${esc(x.penanggungJawab)}"></div></div>
@@ -976,6 +1203,7 @@ const Staff = {
       <div class="f"><label for="dci">Catatan internal <span class="opt">(hanya petugas)</span></label><textarea class="in" id="dci" style="min-height:80px">${esc(x.catatanInternal)}</textarea></div>
       <button class="btn dark" id="dsave" type="button" style="width:100%">Simpan perubahan</button>`;
     $('#dclose').onclick = closeDrawer;
+    $('#dlive').onclick = () => { closeDrawer(); this.activeId = x.id; this.setTab('percakapan'); };
     $$('.evi button', dr).forEach(b => b.onclick = async () => {
       b.textContent = 'Memuat…';
       try { const r = await api('evidence', { token:this.token, id:x.id, fileId:b.dataset.f }); if (!r.data) throw new Error('Foto tidak tersedia pada mode demo.'); b.innerHTML = `<img src="${r.data}" alt="Bukti">`; b.onclick = () => { $('#lb img').src = r.data; $('#lb').classList.add('on'); }; }
@@ -983,7 +1211,7 @@ const Staff = {
     });
     $('#dsend').onclick = async () => {
       const t = $('#dmsg').value.trim(); if (t.length < 2) return toast('Tulis pesannya dulu.');
-      try { const r = await api('message', { token:this.token, id:x.id, pesan:t }); $('#dthr').innerHTML = threadHtml(r.pesan,'Petugas'); $('#dmsg').value = ''; toast('Pesan terkirim'); } catch (e) { toast(e.message); }
+      try { const r = await api('message', { token:this.token, id:x.id, pesan:t }); $('#dthr').innerHTML = threadHtml(r.pesan,'Petugas'); $('#dmsg').value = ''; toast('Pesan terkirim'); this.refreshInbox(); } catch (e) { toast(e.message); }
     };
     $('#dsave').onclick = async () => {
       const b = $('#dsave'); b.disabled = true; b.textContent = 'Menyimpan…';
@@ -1001,6 +1229,10 @@ const Staff = {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 };
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => Staff.setTab(b.dataset.tab)));
+$('#hdrOut').onclick = () => Staff.logout();
+$('#sbOut').onclick = () => Staff.logout();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) Staff.tick(true); });
 
 /* ===================== MULAI ===================== */
 Wiz.reset();
